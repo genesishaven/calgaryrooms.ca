@@ -57,31 +57,11 @@ const get = async path => {
   if (!res.ok) throw new Error(`genesishaven.com answered ${res.status} for ${path}`);
   return res.text();
 };
-const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: [], tr: {}}; } };
-
-// New or changed sentences are translated once and then kept. Without a translation the page shows English.
-async function translate(texts, tr) {
-  const todo = [...new Set(texts)].filter(t => !tr[t]);
-  for (let i = 0; i < todo.length; i += 15) {
-    const part = todo.slice(i, i + 15);
-    const res = await fetch('https://models.github.ai/inference/chat/completions', {
-      method: 'POST', headers: {Authorization: `Bearer ${process.env.GH_TOKEN}`, 'Content-Type': 'application/json'},
-      body: JSON.stringify({model: 'openai/gpt-4.1-mini', temperature: 0, response_format: {type: 'json_object'}, messages: [
-        {role: 'system', content: 'Translate each string of a room rental FAQ from English into Canadian French, Latin American Spanish and Simplified Chinese. Plain, exact, informal "tu" in Spanish, "vous" in French. Keep every number, fee, condition, email, web address and the name Genesis Haven. Add nothing. Reply with JSON {"fr":[...],"es":[...],"zh":[...]}, each list in the same order and length as the input.'},
-        {role: 'user', content: JSON.stringify(part)}]})});
-    if (!res.ok) throw new Error(`Translation answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    const out = JSON.parse((await res.json()).choices[0].message.content);
-    part.forEach((t, k) => {
-      const v = ['fr', 'es', 'zh'].map(l => out[l]?.[k]);
-      const nums = t.match(/\d+/g) || [];
-      if (v.every(x => typeof x === 'string' && x && nums.every(n => x.includes(n)))) tr[t] = v;
-    });
-  }
-}
+const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: []}; } };
 
 async function site() {
   const old = readSite(), problems = [];
-  const next = {phone: old.phone, email: old.email, faq: old.faq, tr: {}};
+  const next = {phone: old.phone, email: old.email, faq: old.faq};
   try {
     const c = parseContact(await get('/contact'));
     if (!c.phone || !c.email) throw new Error('Phone or email not found on the contact page');
@@ -92,11 +72,7 @@ async function site() {
     if (faq.length < 5 || faq.length < old.faq.length / 2) throw new Error(`Only ${faq.length} questions found, keeping the current ones`);
     next.faq = faq;
   } catch (e) { problems.push(e.message); }
-  const texts = next.faq.flatMap(([q, a]) => [q, ...a.map(x => x[1])]);
-  const tr = {...old.tr};
-  try { await translate(texts, tr); } catch (e) { console.log('::warning::' + e.message); }
-  texts.forEach(t => { if (tr[t]) next.tr[t] = tr[t]; });
-  console.log(`${next.faq.length} questions, ${Object.keys(next.tr).length} of ${new Set(texts).size} texts translated, ${next.phone}, ${next.email}`);
+  console.log(`${next.faq.length} questions, ${next.phone}, ${next.email}`);
   writeFileSync('site.js', '// Written by sync.mjs from genesishaven.com (questions and contact pages). Change them there, not here.\nconst SITE=' + JSON.stringify(next, null, 1) + ';\n');
   return problems;
 }
