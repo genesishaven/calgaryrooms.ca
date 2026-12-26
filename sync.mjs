@@ -1,6 +1,8 @@
 // Copies the Calgary rooms on genesishaven.com into rooms.js, and its questions and contact details into site.js.
 // Runs by itself every hour (see .github/workflows/sync.yml).
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {execSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync} from 'node:fs';
 
 const BASE = 'https://www.genesishaven.com';
 
@@ -22,7 +24,8 @@ export function parse(html) {
     if (/balcony/i.test(title)) kind += 'b';
     if (/^\s*B\s*-/i.test(title)) kind += 'u';
     const area = place[1].trim();
-    rooms.push([kind, area, +prices.at(-1)[1].replace(/,/g, ''), date ? date[1] : '', link[1]]);
+    const photo = before.match(/\/uploads\/[\w\/.-]+\.(?:webp|jpe?g|png)/i); // the card's picture comes just before its text
+    rooms.push([kind, area, +prices.at(-1)[1].replace(/,/g, ''), date ? date[1] : '', link[1], photo ? photo[0] : '']);
   }
   return rooms;
 }
@@ -77,6 +80,41 @@ async function site() {
   return problems;
 }
 
+// Pictures of Calgary and the women's section. Free to use under the Unsplash licence. Fetched once, then kept in photos/.
+const PICTURES = {
+  'hero': ['1556475163-278eb3f49b1a', 1800, 900], 'hero-small': ['1556475163-278eb3f49b1a', 900, 480],
+  'downtown': ['1694793179193-1be68f8f5516', 1000, 563], 'chinook': ['1791904838513-ff53f1ab350e', 1000, 563],
+  'bridge': ['1668393619335-0d4740f4b775', 1000, 625], 'women': ['1611432580340-af48bd7549ed', 900, 675],
+};
+let sharp;
+async function picture(url, file, width, height) {
+  const res = await fetch(url, {headers: {'User-Agent': 'CalgaryRooms-sync'}});
+  if (!res.ok || !/^image\//.test(res.headers.get('content-type') || '')) throw new Error(`Picture not available (${res.status}): ${url}`);
+  if (!sharp) {
+    execSync('npm install --prefix /tmp/sharp --no-audit --no-fund sharp@0.34', {stdio: 'ignore'});
+    sharp = (await import('/tmp/sharp/node_modules/sharp/lib/index.js')).default;
+  }
+  writeFileSync(file, await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize(width, height, {fit: 'cover'}).webp({quality: 76}).toBuffer());
+}
+async function pictures(list) {
+  const problems = [];
+  mkdirSync('photos', {recursive: true});
+  for (const [name, [id, w, h]] of Object.entries(PICTURES)) {
+    const file = `photos/${name}.webp`;
+    if (!existsSync(file)) try { await picture(`https://images.unsplash.com/photo-${id}?w=2000&q=85&fm=jpg`, file, w, h); } catch (e) { problems.push(e.message); }
+  }
+  const used = new Set(Object.keys(PICTURES).map(n => n + '.webp'));
+  for (const r of list) {
+    if (!r[5]) continue;
+    const name = 'room-' + createHash('sha1').update(r[5]).digest('hex').slice(0, 10) + '.webp';
+    if (!existsSync('photos/' + name)) try { await picture(BASE + r[5], 'photos/' + name, 720, 480); } catch (e) { console.log(e.message); r[5] = ''; continue; }
+    used.add(name); r[5] = name;
+  }
+  for (const f of readdirSync('photos')) if (!used.has(f)) unlinkSync('photos/' + f);
+  console.log(`${list.filter(r => r[5]).length} of ${list.length} rooms have a photo, ${used.size} files`);
+  return problems;
+}
+
 async function rooms() {
   const seen = new Map();
   for (let page = 1; page <= 40; page++) {
@@ -90,9 +128,11 @@ async function rooms() {
   console.log(`Found ${found.length} rooms, the site had ${had}`);
   // A broken or half-loaded page must never empty the site.
   if (found.length < 5 || found.length < had / 2) throw new Error('Too few rooms found, keeping the current list');
+  const problems = await pictures(found);
   writeFileSync('rooms.js', '// Written by sync.mjs from genesishaven.com. Change rooms there, not here.\n'
-    + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/]\n'
+    + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/, photo in photos/ or empty]\n'
     + 'const ROOMS=[\n' + found.map(r => JSON.stringify(r)).join(',\n') + '\n];\n');
+  return problems;
 }
 // One address per language, so Google can show the right one: calgaryrooms.ca/fr/, /ru/ and so on.
 const PAGES = {
@@ -116,7 +156,7 @@ function languagePages() {
       .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
       .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + text)
       .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL}${l}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL}${l}/`)
-      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"'));
+      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"').replace(/(")photos\//g, '$1../photos/'));
   }
   writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...Object.keys(PAGES).map(l => l + '/')].map(p => `<url><loc>${URL}${p}</loc></url>`).join('') + '</urlset>\n');
 }
@@ -125,7 +165,7 @@ if (process.argv[2] === 'pages') languagePages();
 if (process.argv[2] === 'run') {
   languagePages();
   const problems = await site();
-  try { await rooms(); } catch (e) { problems.push(e.message); }
+  try { problems.push(...await rooms()); } catch (e) { problems.push(e.message); }
   // What worked is saved. The note makes the run end as failed, so GitHub emails the owner.
   if (problems.length) { problems.forEach(p => console.log('::error::' + p)); writeFileSync('/tmp/problems', problems.join('\n')); }
 }
