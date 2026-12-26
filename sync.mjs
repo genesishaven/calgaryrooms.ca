@@ -94,22 +94,37 @@ async function picture(url, file, width, height) {
     execSync('npm install --prefix /tmp/sharp --no-audit --no-fund sharp@0.34', {stdio: 'ignore'});
     sharp = (await import('/tmp/sharp/node_modules/sharp/lib/index.js')).default;
   }
-  writeFileSync(file, await sharp(Buffer.from(await res.arrayBuffer())).rotate().resize(width, height, {fit: 'cover'}).webp({quality: 76}).toBuffer());
+  const data = Buffer.from(await res.arrayBuffer());
+  // Some listings carry our logo on white instead of a photo of the room.
+  const px = await sharp(data).flatten({background: '#fff'}).resize(40, 40, {fit: 'fill'}).removeAlpha().raw().toBuffer();
+  let white = 0; for (let i = 0; i < px.length; i += 3) if (px[i] > 246 && px[i + 1] > 246 && px[i + 2] > 246) white++;
+  if (white > px.length / 3 * 0.35) return false;
+  writeFileSync(file, await sharp(data).rotate().resize(width, height, {fit: 'cover'}).webp({quality: 76}).toBuffer());
+  return true;
 }
+const OLD_LOGO = 'photos/room-835c';
 async function pictures(list) {
   const problems = [];
   mkdirSync('photos', {recursive: true});
+  for (const f of readdirSync('photos')) if (('photos/' + f).startsWith(OLD_LOGO)) unlinkSync('photos/' + f); // saved before logos were recognised
   for (const [name, [id, w, h]] of Object.entries(PICTURES)) {
     const file = `photos/${name}.webp`;
     if (!existsSync(file)) try { await picture(`https://images.unsplash.com/photo-${id}?w=2000&q=85&fm=jpg`, file, w, h); } catch (e) { problems.push(e.message); }
   }
   const used = new Set(Object.keys(PICTURES).map(n => n + '.webp'));
+  // One photo on several room types is a stand-in, so only the simplest type keeps it: a shared space must not pass for a private room.
+  const rank = r => 'CSTGM'.indexOf(r[0][0]), low = {};
+  for (const r of list) if (r[5]) low[r[5]] = Math.min(low[r[5]] ?? 9, rank(r));
+  for (const r of list) if (r[5] && rank(r) > low[r[5]]) r[5] = '';
+  const logos = new Set(existsSync('photos/not-photos.json') ? JSON.parse(readFileSync('photos/not-photos.json', 'utf8')) : []);
   for (const r of list) {
     if (!r[5]) continue;
+    if (logos.has(r[5])) { r[5] = ''; continue; }
     const name = 'room-' + createHash('sha1').update(r[5]).digest('hex').slice(0, 10) + '.webp';
-    if (!existsSync('photos/' + name)) try { await picture(BASE + r[5], 'photos/' + name, 720, 480); } catch (e) { console.log(e.message); r[5] = ''; continue; }
+    if (!existsSync('photos/' + name)) try { if (!await picture(BASE + r[5], 'photos/' + name, 720, 480)) { logos.add(r[5]); r[5] = ''; continue; } } catch (e) { console.log(e.message); r[5] = ''; continue; }
     used.add(name); r[5] = name;
   }
+  writeFileSync('photos/not-photos.json', JSON.stringify([...logos], null, 1) + '\n'); used.add('not-photos.json');
   for (const f of readdirSync('photos')) if (!used.has(f)) unlinkSync('photos/' + f);
   console.log(`${list.filter(r => r[5]).length} of ${list.length} rooms have a photo, ${used.size} files`);
   return problems;
