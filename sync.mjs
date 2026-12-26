@@ -173,7 +173,7 @@ function languagePages() {
       .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
       .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + text)
       .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL}${l}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL}${l}/`)
-      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"').replace(/(")photos\//g, '$1../photos/'));
+      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"').replace(/(")(photos|gallery)\//g, '$1../$2/'));
   }
   writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...Object.keys(PAGES).map(l => l + '/')].map(p => `<url><loc>${URL}${p}</loc></url>`).join('') + '</urlset>\n');
 }
