@@ -1,5 +1,6 @@
 // Connects the page to the admin panel. With CFG_URL empty the page works on its own.
-const CFG_URL='';
+const CFG_URL='https://calgaryrooms-admin.samuk-oguz.workers.dev';
+const ADDRESS='60 Panatella St NW, Calgary';
 const CFG={},ROOMS_ALL=ROOMS.map(r=>[...r]),SITE_ALL={...SITE};
 const useCfg=c=>{
   for(const k in CFG)delete CFG[k];Object.assign(CFG,c);
