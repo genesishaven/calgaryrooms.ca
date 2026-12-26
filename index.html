@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--ink:#16224a;--mute:#4c5878;--or:#c4127a;--dt:#0f6c7d;--fu:#c4127a;--aqua:#c9eff5;--peach:#ffe3cd;--lil:#e8e0fb;--rim:inset 0 0 0 1px #ffffffa6,inset 1px 2px 1px #fff,0 10px 28px #16224a1f}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:92px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:92px}
 body{margin:0;background:#f8fcfd;color:var(--ink);font:17px/1.5 Figtree,"Noto Sans","Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,5vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.03em;text-wrap:balance}h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.025em;text-wrap:balance}h3{font-size:19px;line-height:1.25}
 a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
@@ -94,7 +94,7 @@ footer{background:#0f1938;color:#fff;padding-block:34px}footer .w{display:flex;f
 <form class="lead" id="lead"><label><span data-t>Your name</span><input id="ln" autocomplete="name"></label><label><span data-t>Move-in date</span><input id="ld" type="date"></label><label class="f"><span data-t>Room</span><select id="lr"><option value="" data-t>Help me choose</option></select></label><label class="ck f"><input type="checkbox" id="lw"><span data-t>I want a women-only apartment</span></label><label class="f"><span data-t>Anything else?</span><textarea id="lm"></textarea></label><div class="f snd"><a class="b p" id="sw" target="_blank" rel="noopener">WhatsApp</a><a class="b" id="ss" data-t>Text</a><a class="b" id="se" data-t>Email</a></div></form></div></section>
 </main>
 <footer><div class="w"><img src="calgary-rooms-white.svg?v=2" alt="Calgary Rooms"><nav aria-label="Policies"><a href="https://www.genesishaven.com/page/privacy-policy" target="_blank" rel="noopener" data-t>Privacy policy</a><a href="https://www.genesishaven.com/page/cancellation-policy" target="_blank" rel="noopener" data-t>Cancellation policy</a><a href="https://www.genesishaven.com/page/deposit-policy" target="_blank" rel="noopener" data-t>Deposit policy</a></nav><p style="font-size:15px"><span data-t>Calgary Rooms is run by</span> <a href="https://www.genesishaven.com" target="_blank" rel="noopener"><bdi dir="ltr">Genesis Haven Inc.</bdi></a></p></div></footer>
-<script src="rooms.js?v=3382627703"></script><script src="site.js?v=544271291"></script><script src="lang.js?v=76361338"></script>
+<script src="rooms.js?v=2871015061"></script><script src="site.js?v=224670237"></script><script src="lang.js?v=3249614954"></script>
 <script>
 {
 const $=i=>document.getElementById(i),H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -105,8 +105,12 @@ const DESC={C:'Semi-private: twin bed, desk, smart TV',S:'Semi-private: double b
 const AREA={Beltline:'Downtown',Haysboro:'Chinook area'};
 const R=ROOMS.map(([k,area,price,date,slug,photo],i)=>({i,photo,k:k[0],bal:k.includes('b'),low:k.includes('u'),area:AREA[area]||area,price,date,url:'https://www.genesishaven.com/space/'+slug}));
 /* a room without its own photo borrows one of the same type, and the card says so */
-const BASE=document.querySelector('script[src*="rooms.js"]').src.replace(/rooms\.js.*/,''),like=r=>{const s=R.filter(x=>x.photo&&x.k==r.k),n=s.filter(x=>x.area==r.area&&x.bal==r.bal),m=s.filter(x=>x.area==r.area),c=n.length?n:m.length?m:s;return c[r.i%c.length]};
-const shot=r=>{const p=r.photo||like(r)?.photo;return p?`<img src="${BASE}photos/${p}" alt="${H(label(r))}" width="720" height="480" loading="lazy">`:pic(r)};
+const BASE=document.querySelector('script[src*="rooms.js"]').src.replace(/rooms\.js.*/,''),near=r=>{const s=R.filter(x=>x.photo&&x.k==r.k),n=s.filter(x=>x.area==r.area&&x.bal==r.bal),m=s.filter(x=>x.area==r.area),c=n.length?n:m.length?m:s;return c[r.i%c.length]};
+/* our own photos of the same kind of room, shared out so neighbours differ. The files are in gallery/ */
+const POOL={"M|Downtown":["m-d1.webp","m-d2.webp","m-d3.webp"],"G|Downtown":["g-d1.webp","g-d2.webp","g-d3.webp","g-d4.webp","g-d5.webp","g-d6.webp","g-d7.webp","g-d8.webp","g-d9.webp","g-d10.webp"],"G|Chinook area":["g-c1.webp","g-c2.webp","g-c3.webp"],"Sb|Downtown":["sb-d1.webp","sb-d2.webp","sb-d3.webp","sb-d4.webp"],"S|Downtown":["s-d1.webp","s-d2.webp","s-d3.webp"],"C|Downtown":["c-d1.webp","c-d2.webp","c-d3.webp","c-d4.webp","c-d5.webp"],"Cb|Downtown":["cb-d1.webp"]},turn={};
+R.forEach(r=>{if(r.photo)return;const a='|'+r.area,p=POOL[r.k+(r.bal?'b':'')+(r.low?'u':'')+a]||POOL[r.k+a];if(p){const n=turn[r.k+r.bal+r.low+a]=(turn[r.k+r.bal+r.low+a]??-1)+1;r.pool=p[n%p.length]}});
+const like=r=>r.pool||near(r);
+const shot=r=>{const p=r.photo?'photos/'+r.photo:r.pool?'gallery/'+r.pool:near(r)?'photos/'+near(r).photo:'';return p?`<img src="${BASE}${p}" alt="${H(label(r))}" width="720" height="480" loading="lazy">`:pic(r)};
 const label=r=>NAME[r.k]+(r.bal?' '+t('with balcony'):'');
 const PAL=[['#fff0e3','#8fdce8','#ff9d57'],['#e4f6f9','#f7b9d6','#b8126f'],['#efe9fd','#ffc79f','#3bbdd3'],['#fdebf4','#a9c3df','#ff9d57'],['#fff6dd','#b7a4ea','#0f6c7d']];
 /* one drawing per room, built from its own features */
@@ -153,4 +157,4 @@ const PR=R.map(r=>r.price);$('fb').min=Math.floor(Math.min(...PR)/5)*5;$('fb').m
 let l0='en',sv;try{const own=document.documentElement.lang;l0=own!='en'?own:localStorage.crl||navigator.language.slice(0,2);sv=JSON.parse(sessionStorage.cr2||'null')}catch{}
 opts();if(sv)F.forEach((i,k)=>{if($(i).type=='checkbox')$(i).checked=sv[k];else $(i).value=sv[k]});lang(l0);
 }
-</script><script src="chat.js?v=2540489634"></script></body></html>
+</script><script src="quote.js?v=3795156192"></script><script src="chat.js?v=2540489634"></script></body></html>
