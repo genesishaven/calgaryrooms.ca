@@ -18,6 +18,7 @@ const DICT={
 "No room like this right now. Send it to us and we will look for you.":["Aucune chambre de ce type pour le moment. Envoyez-nous votre demande et nous chercherons pour vous.", "Ahora no hay una habitación así. Envíanos tu solicitud y buscaremos para ti.", "目前没有这样的房间。请把需求发给我们，我们帮您找。", "لا توجد غرفة كهذه الآن. أرسل إلينا طلبك وسنبحث لك.", "Сейчас такой комнаты нет. Отправьте нам запрос, и мы поищем для вас.", "Зараз такої кімнати немає. Надішліть нам запит, і ми пошукаємо для вас."],
 "Our team confirms the final price and dates.":["Notre équipe confirme le prix final et les dates.", "Nuestro equipo confirma el precio final y las fechas.", "最终价格和日期由我们的团队确认。", "يؤكد فريقنا السعر النهائي والمواعيد.", "Окончательную цену и даты подтвердит наша команда.", "Остаточну ціну й дати підтвердить наша команда."],
 "Close":["Fermer", "Cerrar", "关闭", "إغلاق", "Закрыть", "Закрити"],
+"from {p}":["dès {p}", "desde {p}", "{p} 起", "من {p}", "от {p}", "від {p}"],
 "Questions":["Questions", "Preguntas", "常见问题", "الأسئلة", "Вопросы", "Запитання"],
 "Book a tour":["Réserver une visite", "Reservar visita", "预约看房", "احجز جولة", "Записаться на просмотр", "Записатися на перегляд"],
 "Your room in Calgary, ready to live in":["Votre chambre à Calgary, prête à vivre", "Tu propia habitación en Calgary, lista para vivir", "你在卡尔加里的房间，拎包入住", "غرفتك في كالغاري جاهزة للسكن", "Ваша комната в Калгари, готовая к жизни", "Ваша кімната в Калгарі, готова до життя"],
