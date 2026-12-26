@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://calgaryrooms.ca/sitemap.xml
+Sitemap: https://calgaryrooms.ca/sitemap-pages.xml
