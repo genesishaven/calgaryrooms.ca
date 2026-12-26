@@ -66,7 +66,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 @media(max-width:980px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.gr{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="rooms" style="padding-top:36px"><div class="w"><h2 data-t>Choose your room</h2>
-<div class="flt"><label><span data-t>Area</span><select id="fa"><option value="" data-t>All areas</option><option>Beltline</option><option>Haysboro</option></select></label><label><span data-t>Room</span><select id="ft"><option value="" data-t>Any room</option><option value="C" data-t>Compact, twin bed</option><option value="S" data-t>Smart, double bed</option><option value="G" data-t>Grande, more space</option><option value="M" data-t>Master, private washroom</option><option value="B" data-t>With a balcony</option></select></label><label><span data-t>Sort by</span><select id="fs"><option value="p" data-t>Lowest price</option><option value="q" data-t>Most space</option></select></label><label><span><span data-t>Up to</span> <b id="bv">$245</b> <span data-t>a week</span></span><input type="range" id="fb" min="150" max="245" step="5" value="245"></label>
+<div class="flt"><label><span data-t>Area</span><select id="fa"><option value="" data-t>All areas</option></select></label><label><span data-t>Room</span><select id="ft"><option value="" data-t>Any room</option><option value="C" data-t>Compact, twin bed</option><option value="S" data-t>Smart, double bed</option><option value="G" data-t>Grande, more space</option><option value="M" data-t>Master, private washroom</option><option value="B" data-t>With a balcony</option></select></label><label><span data-t>Sort by</span><select id="fs"><option value="p" data-t>Lowest price</option><option value="q" data-t>Most space</option></select></label><label><span><span data-t>Up to</span> <b id="bv">$245</b> <span data-t>a week</span></span><input type="range" id="fb" min="150" max="245" step="5" value="245"></label>
 <label class="ck wo"><input type="checkbox" id="fw"><span data-t>I want a women-only apartment</span></label></div>
 <p id="wn" hidden data-t>We have women-only apartments. Pick any room style you like and book a tour: your request will tell us to offer you women-only apartments.</p>
 <div class="gr" id="gr"></div><div class="more"><button class="b" id="mo" data-t>Show more rooms</button></div>
@@ -113,13 +113,13 @@ footer{background:#0f1938;color:#fff;padding-block:34px}footer .w{display:flex;f
 {
 const $=i=>document.getElementById(i),H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let L='en',N=innerWidth<620?5:9,shown=N;const IX={fr:0,es:1,zh:2},t=s=>L=='en'?s:(DICT[s]?.[IX[L]]??s);
-const NAME={C:'Compact Haven',S:'Smart Haven',G:'Grande Haven',M:'Master Bedroom'};
-const DESC={C:'Twin bed, desk, smart TV',S:'Double bed, desk, TV',G:'Double or full-size bed, desk and chair, TV',M:'Private washroom, desk, wardrobe, TV'};
+const NAME={C:'Compact Haven',S:'Smart Haven',G:'Grande Haven',M:'Master Bedroom',T:'Studio'};
+const DESC={C:'Twin bed, desk, smart TV',S:'Double bed, desk, TV',G:'Double or full-size bed, desk and chair, TV',M:'Private washroom, desk, wardrobe, TV',T:'Full-size bed, TV, desk'};
 const R=ROOMS.map(([k,area,price,date,slug],i)=>({i,k:k[0],bal:k.includes('b'),low:k.includes('u'),area,price,date,url:'https://www.genesishaven.com/space/'+slug}));
 const label=r=>NAME[r.k]+(r.bal?' '+t('with balcony'):'');
 const PAL=[['#fff0e3','#8fdce8','#ff9d57'],['#e4f6f9','#f7b9d6','#b8126f'],['#efe9fd','#ffc79f','#3bbdd3'],['#fdebf4','#a9c3df','#ff9d57'],['#fff6dd','#b7a4ea','#0f6c7d']];
 /* one drawing per room, built from its own features */
-const pic=r=>{const [w,b,a]=PAL[r.i%5],bw={C:104,S:140,G:158,M:158}[r.k],x=22,W=r.low?[196,34,84,30]:[196,36,84,78];
+const pic=r=>{const [w,b,a]=PAL[r.i%5],bw={C:104,S:140,G:158,M:158,T:158}[r.k],x=22,W=r.low?[196,34,84,30]:[196,36,84,78];
 return `<svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="${w}"/><rect y="180" width="400" height="50" fill="#dfb48f"/><rect y="175" width="400" height="6" fill="#fff"/>`+
 (r.bal?`<rect x="190" y="30" width="96" height="148" fill="#fff"/><rect x="197" y="37" width="82" height="141" fill="#aee5ef"/><path d="M197 128l22-24 16 16 20-28 24 30v56h-82z" fill="#8fb1d3"/><path d="M197 136h82M205 136v42M219 136v42M233 136v42M247 136v42M261 136v42" stroke="#16224a" stroke-width="3"/><path d="M238 37v141" stroke="#fff" stroke-width="6"/>`:
 `<rect x="${W[0]-6}" y="${W[1]-6}" width="${W[2]+12}" height="${W[3]+12}" rx="4" fill="#fff"/><rect x="${W[0]}" y="${W[1]}" width="${W[2]}" height="${W[3]}" fill="#aee5ef"/>${r.low?`<path d="M196 64v-10q10-8 20 0t20 0 20 0 24-2v12z" fill="#6dbb93"/>`:'<path d="M196 114V92l20-20 16 14 20-26 28 34v20z" fill="#8fb1d3"/><path d="M238 36v78" stroke="#fff" stroke-width="5"/>'}`)+
@@ -129,7 +129,7 @@ return `<svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="
 `<rect x="302" y="132" width="86" height="8" rx="3" fill="#a8663c"/><path d="M308 140h6v52h-6zM376 140h6v52h-6z" fill="#8c5230"/><rect x="318" y="84" width="58" height="36" rx="4" fill="#16224a"/><path d="M342 120h10v12h-10z" fill="#16224a"/><path d="M322 88h50v28h-50z" fill="#3bbdd3"/><rect x="322" y="152" width="36" height="7" rx="3" fill="${a}"/><path d="M327 159h5v35h-5zM348 159h5v35h-5z" fill="#16224a"/>`)+
 (r.k!='G'&&r.k!='M'&&!r.bal?`<g><path d="M292 60h4v134h-4z" fill="#b9794c"/></g>`:'')+(r.k=='G'?`<path d="M160 196h16l-3 16h-10zM168 196c-14-6-16-22-12-32 8 6 12 16 12 32zm0 0c0-18 6-28 16-32 4 14-4 26-16 32z" fill="#3f9b74"/>`:'')+`</svg>`};
 const date=d=>d?new Date(d+'T12:00').toLocaleDateString({en:'en-CA',fr:'fr-CA',es:'es',zh:'zh-CN'}[L],{year:'numeric',month:'long',day:'numeric'}):'';
-const list=()=>{const a=$('fa').value,k=$('ft').value,b=+$('fb').value,q={C:0,S:1,G:2,M:3};return R.filter(r=>(!a||r.area==a)&&(!k||(k=='B'?r.bal:r.k==k))&&r.price<=b).sort((x,y)=>$('fs').value=='p'?x.price-y.price:q[y.k]-q[x.k]||x.price-y.price)};
+const list=()=>{const a=$('fa').value,k=$('ft').value,b=+$('fb').value,q={C:0,S:1,G:2,M:3,T:4};return R.filter(r=>(!a||r.area==a)&&(!k||(k=='B'?r.bal:r.k==k))&&r.price<=b).sort((x,y)=>$('fs').value=='p'?x.price-y.price:q[y.k]-q[x.k]||x.price-y.price)};
 const draw=()=>{const l=list();$('bv').textContent='$'+$('fb').value;$('wn').hidden=!$('fw').checked;
 $('gr').innerHTML=l.slice(0,shown).map(r=>`<article class="card">${pic(r)}<div><h3>${H(label(r))}</h3><p class="pr">$${r.price} <small>${t('a week')}</small></p><p>${r.area}, Calgary${r.low?'. '+t('Basement level'):''}</p><p class="m">${t(DESC[r.k])}</p><p class="m">${r.date?t('Available by')+' '+date(r.date):t('Ask us for dates')}</p><div class="ac"><button class="b p" data-r="${r.i}">${t('Book a tour')}</button><a class="b" href="${r.url}" target="_blank" rel="noopener" aria-label="${H(t('See photos')+', '+label(r)+', $'+r.price)}">${t('See photos')}</a></div></div></article>`).join('')||`<div class="no"><h3>${t('No room matches yet')}</h3><p>${t('Raise the budget or choose another room type. You can also message us and we will look for you.')}</p></div>`;
 $('mo').hidden=l.length<=shown};
@@ -151,6 +151,8 @@ $('gr').onclick=e=>{const b=e.target.closest('[data-r]');if(b){$('lr').value=b.d
 $('wb').onclick=()=>{wom(true);draw();send();go('tour')};
 document.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{$('fa').value=b.dataset.ar;shown=N;draw();save();go('rooms')});
 $('lead').addEventListener('input',send);$('lead').onsubmit=e=>{e.preventDefault();$('sw').click()};
+[...new Set(R.map(r=>r.area))].forEach(a=>$('fa').add(new Option(a,a)));
+const PR=R.map(r=>r.price);$('fb').min=Math.floor(Math.min(...PR)/5)*5;$('fb').max=$('fb').value=Math.ceil(Math.max(...PR)/5)*5;
 let l0='en',sv;try{l0=localStorage.crl||navigator.language.slice(0,2);sv=JSON.parse(sessionStorage.cr||'null')}catch{}
 opts();if(sv)F.forEach((i,k)=>{if($(i).type=='checkbox')$(i).checked=sv[k];else $(i).value=sv[k]});lang(l0);
 }
