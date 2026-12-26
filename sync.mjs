@@ -160,7 +160,14 @@ const PAGES = {
   ru: ['Аренда комнат в Калгари | Calgary Rooms', 'Меблированные комнаты в аренду в центре Калгари и в районе Chinook. Коммунальные услуги и Wi-Fi включены. Запишитесь на просмотр.'],
   uk: ['Оренда кімнат у Калгарі | Calgary Rooms', 'Мебльовані кімнати в оренду в центрі Калгарі та в районі Chinook. Комунальні послуги та Wi-Fi включено. Запишіться на перегляд.'],
 };
+// The texts a manager can change in the admin panel, with today's wording in every language.
+function texts() {
+  const dict = new Function(readFileSync('lang.js', 'utf8') + ';return DICT')(), langs = ['fr', 'es', 'zh', 'ar', 'ru', 'uk'];
+  const list = [...readFileSync('index.html', 'utf8').matchAll(/ data-t="([a-z]\d+)"[^>]*>([^<]+)</g)].map(([, id, en]) => { en = decode(en); return {id, en, ...Object.fromEntries(langs.map((l, i) => [l, dict[en]?.[i] || '']))}; });
+  writeFileSync('texts.json', JSON.stringify(list) + '\n');
+}
 function languagePages() {
+  texts();
   const URL = 'https://calgaryrooms.ca/';
   const alt = ['en', ...Object.keys(PAGES)].map(l => `<link rel="alternate" hreflang="${l}" href="${URL}${l === 'en' ? '' : l + '/'}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${URL}">`;
   let page = readFileSync('index.html', 'utf8').replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
