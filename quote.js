@@ -1,4 +1,4 @@
-// "Get a quote": a tab that stays at the side of every page, and a small card that comes by every 3 minutes.
+// "Find my room": a tab that stays at the side of every page, and a small card that comes by every 3 minutes.
 // Prices come from rooms.js. The request goes out by WhatsApp, text or email, nothing is stored here.
 {
 const EVERY=180,IX={fr:0,es:1,zh:2,ar:3,ru:4,uk:5},lg=()=>document.documentElement.lang.slice(0,2),t=s=>lg() in IX?(DICT[s]?.[IX[lg()]]??s):s;
@@ -25,12 +25,12 @@ const tab=el('button','qt'),ts=el('span');tab.type='button';tab.append(ts);tab.s
 const box=el('section','qp');box.hidden=true;box.setAttribute('role','dialog');document.body.append(tab,box);
 const v={a:'',k:'',d:'',w:false};
 const X='<button type="button" class="x"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-const head=()=>`${X}<div class="hd"><img src="${base}icon.svg?v=2" alt=""><h2>${t('Get a quote')}</h2></div>`;
+const head=()=>`${X}<div class="hd"><img src="${base}icon.svg?v=2" alt=""><h2>${t('Find my room')}</h2></div>`;
 const match=()=>ROOMS.filter(r=>(!v.a||(AREAS[r[1]]||r[1])==v.a)&&(!v.k||r[0][0]==v.k)).map(r=>r[2]);
-const text=()=>{const p=match(),lo=Math.min(...p),hi=Math.max(...p);return ['Hi, I would like a quote for a room.','Area: '+(v.a||'any'),'Room: '+(v.k?KIND[v.k]:'any'),v.d&&'Move-in date: '+v.d,v.w&&'I want a women-only apartment.',p.length&&'Price I saw on calgaryrooms.ca: $'+lo+(hi>lo?' to $'+hi:'')+' a week'].filter(Boolean).join('\n')};
+const text=()=>{const p=match(),lo=Math.min(...p),hi=Math.max(...p);return ['Hi, I am looking for a room.','Area: '+(v.a||'any'),'Room: '+(v.k?KIND[v.k]:'any'),v.d&&'Move-in date: '+v.d,v.w&&'I want a women-only apartment.',p.length&&'Price I saw on calgaryrooms.ca: $'+lo+(hi>lo?' to $'+hi:'')+' a week'].filter(Boolean).join('\n')};
 const update=()=>{const p=match(),e=box.querySelector('.qe');if(!e)return;const lo=Math.min(...p),hi=Math.max(...p),m=(x,y)=>`<bdi dir="ltr">$${x}${y>x?' - $'+y:''}</bdi>`;
 e.innerHTML=p.length?`<span>${t('Your estimate')}</span><b>${m(lo,hi)} <small>${t('a week')}</small></b><span>${m(lo*4,hi*4)} ${t('for 4 weeks')}</span>`:`<span>${t('No room like this right now. Send it to us and we will look for you.')}</span>`;
-const q=encodeURIComponent(text()),n=SITE.phone.replace(/\D/g,''),[a,b,c]=box.querySelectorAll('.go a');a.href='https://wa.me/'+n+'?text='+q;b.href='sms:+'+n+'?&body='+q;c.href='mailto:'+SITE.email+'?subject='+encodeURIComponent('Room quote, Calgary Rooms')+'&body='+q};
+const q=encodeURIComponent(text()),n=SITE.phone.replace(/\D/g,''),[a,b,c]=box.querySelectorAll('.go a');a.href='https://wa.me/'+n+'?text='+q;b.href='sms:+'+n+'?&body='+q;c.href='mailto:'+SITE.email+'?subject='+encodeURIComponent('Looking for a room, Calgary Rooms')+'&body='+q};
 const form=()=>{const o=(x,s,y)=>`<option value="${x}"${x==y?' selected':''}>${t(s)}</option>`,areas=[...new Set(ROOMS.map(r=>AREAS[r[1]]||r[1]))];box.className='qp';
 box.innerHTML=head()+`<form><label><span>${t('Area')}</span><select name="a">${o('','All areas',v.a)}${areas.map(a=>o(a,a,v.a)).join('')}</select></label><label><span>${t('Move-in date')}</span><input type="date" name="d" value="${v.d}"></label><label class="f"><span>${t('Room')}</span><select name="k">${o('','Any room',v.k)}${Object.keys(KIND).map(k=>o(k,KIND[k],v.k)).join('')}</select></label><label class="ck f"><input type="checkbox" name="w"${v.w?' checked':''}><span>${t('I want a women-only apartment')}</span></label><div class="qe" aria-live="polite"></div><p class="n f">${t('Deposit and a one-time service fee are extra. Our team confirms the final price and dates.')}</p><div class="go"><a class="b p" target="_blank" rel="noopener">WhatsApp</a><a class="b">${t('Text')}</a><a class="b">${t('Email')}</a></div></form>`;
 const f=box.querySelector('form');f.oninput=()=>{v.a=f.a.value;v.k=f.k.value;v.d=f.d.value;v.w=f.w.checked;update()};f.onsubmit=e=>e.preventDefault();f.querySelectorAll('.go a').forEach(a=>a.onclick=()=>{st.sent=1;keep()});update();wire()};
@@ -43,6 +43,6 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!box.hidden)shut(box
 /* the card waits while someone types, chats or fills in the tour form, and stops after a request or three times "not now" */
 const busy=()=>{const a=document.activeElement,c=document.querySelector('.cp'),f=document.getElementById('lead')?.getBoundingClientRect();return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||c&&!c.hidden||f&&f.top<innerHeight*.7&&f.bottom>innerHeight*.3};
 setInterval(()=>{if(document.hidden||!box.hidden||st.sent||st.no>=3)return;st.s++;if(st.s%5==0)keep();if(st.s>=EVERY&&!busy())show(teaser)},1000);
-const words=()=>{ts.textContent=t('Get a quote');box.setAttribute('aria-label',t('Get a quote'));if(!box.hidden)box.classList.contains('tz')?teaser():form()};
+const words=()=>{ts.textContent=t('Find my room');box.setAttribute('aria-label',t('Find my room'));if(!box.hidden)box.classList.contains('tz')?teaser():form()};
 new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});words();
 }

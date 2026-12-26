@@ -10,7 +10,7 @@ const DICT={
 "Ask us for photos":["Demandez-nous des photos", "Pídenos fotos", "向我们索取照片", "اطلب منا صورًا", "Спросите нас о фотографиях", "Запитайте нас про фотографії"],
 "Details":["Détails", "Detalles", "详情", "التفاصيل", "Подробнее", "Докладніше"],
 "Photos first":["Avec photos d'abord", "Con fotos primero", "有照片的优先", "ذات الصور أولًا", "Сначала с фото", "Спочатку з фото"],
-"Get a quote":["Obtenir un prix", "Pide un precio", "获取报价", "احصل على عرض سعر", "Узнать цену", "Дізнатися ціну"],
+"Find my room":["Trouver ma chambre", "Encuentra tu habitación", "帮我找房", "ابحث عن غرفتي", "Найти комнату", "Знайти кімнату"],
 "Pick a few things and see your price right away.":["Faites quelques choix et voyez votre prix tout de suite.", "Elige un par de cosas y ve tu precio al momento.", "选几项，马上看到价格。", "اختر بعض التفاصيل وشاهد السعر فورًا.", "Выберите пару пунктов и сразу увидите цену.", "Оберіть кілька пунктів і одразу побачите ціну."],
 "See my price":["Voir mon prix", "Ver mi precio", "查看价格", "عرض السعر", "Показать цену", "Показати ціну"],
 "Not now":["Plus tard", "Ahora no", "以后再说", "ليس الآن", "Не сейчас", "Не зараз"],
