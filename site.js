@@ -323,7 +323,7 @@ const SITE={
    [
     [
      "p",
-     "Yes, the security deposit is refundable within 10 business days after your contract ends—assuming no damages or unpaid balances."
+     "Yes, the security deposit is refundable within 10 days after your contract ends—assuming no damages or unpaid balances."
     ]
    ]
   ],
