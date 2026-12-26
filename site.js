@@ -377,7 +377,7 @@ const SITE={
    [
     [
      "p",
-     "Smart / Compact Space is our budget-friendly room option where you get your own semi-private space separated by a bookshelf or partition—ideal for short stays and tighter budgets."
+     "Smart / Compact Space is our budget-friendly room option where you get your own private room with a smart bookshelf division—ideal for short stays and tighter budgets."
     ]
    ]
   ],
