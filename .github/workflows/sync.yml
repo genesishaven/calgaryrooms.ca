@@ -1,4 +1,4 @@
-name: Copy rooms from genesishaven.com
+name: Copy rooms and texts from genesishaven.com
 on:
   schedule:
     - cron: '23 * * * *'
@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pages: write
+  models: read
 concurrency: sync
 jobs:
   sync:
@@ -14,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node sync.mjs run
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Save and rebuild the site if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,3 +30,5 @@ jobs:
           git commit -m "Update rooms from genesishaven.com"
           git push
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report anything that could not be copied
+        run: if [ -f /tmp/problems ]; then cat /tmp/problems; exit 1; fi
