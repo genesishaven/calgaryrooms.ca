@@ -9,6 +9,7 @@ const DICT={
 "Photo of a similar room":["Photo d'une chambre similaire", "Foto de una habitación similar", "类似房间的照片", "صورة لغرفة مشابهة", "Фото похожей комнаты", "Фото схожої кімнати"],
 "Ask us for photos":["Demandez-nous des photos", "Pídenos fotos", "向我们索取照片", "اطلب منا صورًا", "Спросите нас о фотографиях", "Запитайте нас про фотографії"],
 "Details":["Détails", "Detalles", "详情", "التفاصيل", "Подробнее", "Докладніше"],
+"Photos first":["Avec photos d'abord", "Con fotos primero", "有照片的优先", "ذات الصور أولًا", "Сначала с фото", "Спочатку з фото"],
 "Questions":["Questions", "Preguntas", "常见问题", "الأسئلة", "Вопросы", "Запитання"],
 "Book a tour":["Réserver une visite", "Reservar visita", "预约看房", "احجز جولة", "Записаться на просмотр", "Записатися на перегляд"],
 "Your room in Calgary, ready to live in":["Votre chambre à Calgary, prête à vivre", "Tu propia habitación en Calgary, lista para vivir", "你在卡尔加里的房间，拎包入住", "غرفتك في كالغاري جاهزة للسكن", "Ваша комната в Калгари, готовая к жизни", "Ваша кімната в Калгарі, готова до життя"],
