@@ -62,7 +62,7 @@ const get = async path => {
 };
 const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: []}; } };
 
-const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private');
+const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/10 business days/gi, '10 days');
 async function site() {
   const old = readSite(), problems = [];
   const next = {phone: old.phone, email: old.email, faq: old.faq};
