@@ -8,6 +8,7 @@ const DICT={
 "Rooms can differ slightly from the photos. Prices are per week in Canadian dollars.":["Les chambres peuvent différer légèrement des photos. Les prix sont par semaine, en dollars canadiens.", "Las habitaciones pueden variar un poco respecto a las fotos. Los precios son por semana, en dólares canadienses.", "房间可能与照片略有不同。价格为每周价格，以加元计。", "قد تختلف الغرف قليلًا عن الصور. الأسعار أسبوعية وبالدولار الكندي.", "Комнаты могут немного отличаться от фотографий. Цены указаны за неделю в канадских долларах.", "Кімнати можуть трохи відрізнятися від фотографій. Ціни вказано за тиждень у канадських доларах."],
 "Photo of a similar room":["Photo d'une chambre similaire", "Foto de una habitación similar", "类似房间的照片", "صورة لغرفة مشابهة", "Фото похожей комнаты", "Фото схожої кімнати"],
 "Ask us for photos":["Demandez-nous des photos", "Pídenos fotos", "向我们索取照片", "اطلب منا صورًا", "Спросите нас о фотографиях", "Запитайте нас про фотографії"],
+"Details":["Détails", "Detalles", "详情", "التفاصيل", "Подробнее", "Докладніше"],
 "Questions":["Questions", "Preguntas", "常见问题", "الأسئلة", "Вопросы", "Запитання"],
 "Book a tour":["Réserver une visite", "Reservar visita", "预约看房", "احجز جولة", "Записаться на просмотр", "Записатися на перегляд"],
 "Your room in Calgary, ready to live in":["Votre chambre à Calgary, prête à vivre", "Tu propia habitación en Calgary, lista para vivir", "你在卡尔加里的房间，拎包入住", "غرفتك في كالغاري جاهزة للسكن", "Ваша комната в Калгари, готовая к жизни", "Ваша кімната в Калгарі, готова до життя"],

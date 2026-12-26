@@ -162,6 +162,8 @@ function languagePages() {
   const URL = 'https://calgaryrooms.ca/';
   const alt = ['en', ...Object.keys(PAGES)].map(l => `<link rel="alternate" hreflang="${l}" href="${URL}${l === 'en' ? '' : l + '/'}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${URL}">`;
   let page = readFileSync('index.html', 'utf8').replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
+  // A number that changes with the file, so visitors never mix an old file with a new page.
+  page = page.replace(/src="([\w-]+\.js)(?:\?v=\d+)?"/g, (_, f) => `src="${f}?v=${parseInt(createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8), 16)}"`);
   writeFileSync('index.html', page);
   for (const [l, [title, text]] of Object.entries(PAGES)) {
     mkdirSync(l, {recursive: true});
@@ -178,9 +180,9 @@ function languagePages() {
 
 if (process.argv[2] === 'pages') languagePages();
 if (process.argv[2] === 'run') {
-  languagePages();
   const problems = await site();
   try { problems.push(...await rooms()); } catch (e) { problems.push(e.message); }
+  languagePages();
   // What worked is saved. The note makes the run end as failed, so GitHub emails the owner.
   if (problems.length) { problems.forEach(p => console.log('::error::' + p)); writeFileSync('/tmp/problems', problems.join('\n')); }
 }
