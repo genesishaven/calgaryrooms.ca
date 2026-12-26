@@ -33,7 +33,7 @@ const ROOMS=[
 ["C","Beltline",175,"","compact-haven-calgary-2"],
 ["Sb","Beltline",195,"","smart-haven-with-balcony-calgary-3"],
 ["S","Beltline",195,"","compact-haven-calgary-3"],
-["Sb","Beltline",195,"2027-03-01","smart-haven-with-balcony-calgary-2"],
+["Sb","Beltline",195,"","smart-haven-with-balcony-calgary-2"],
 ["G","Beltline",215,"","grande-haven-calgary-6"],
 ["G","Beltline",215,"","grande-haven-calgary-5"],
 ["Sb","Beltline",200,"","smart-haven-calgary-1"],
