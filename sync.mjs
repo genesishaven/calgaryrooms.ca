@@ -1,6 +1,6 @@
 // Copies the Calgary rooms on genesishaven.com into rooms.js, and its questions and contact details into site.js.
 // Runs by itself every hour (see .github/workflows/sync.yml).
-import {readFileSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 
 const BASE = 'https://www.genesishaven.com';
 
@@ -94,7 +94,36 @@ async function rooms() {
     + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/]\n'
     + 'const ROOMS=[\n' + found.map(r => JSON.stringify(r)).join(',\n') + '\n];\n');
 }
+// One address per language, so Google can show the right one: calgaryrooms.ca/fr/, /ru/ and so on.
+const PAGES = {
+  fr: ['Chambres à louer à Calgary | Calgary Rooms', "Chambres meublées à louer à Beltline et Haysboro, Calgary. Services publics et Wi-Fi compris. Réservez une visite."],
+  es: ['Habitaciones en alquiler en Calgary | Calgary Rooms', 'Habitaciones amuebladas en Beltline y Haysboro, Calgary. Servicios y wifi incluidos. Reserva una visita.'],
+  zh: ['卡尔加里房间出租 | Calgary Rooms', '卡尔加里 Beltline 和 Haysboro 带家具房间出租，含水电和无线网络。预约看房。'],
+  ar: ['غرف للإيجار في كالغاري | Calgary Rooms', 'غرف مفروشة للإيجار في بيلتلاين وهايزبورو في كالغاري، تشمل الخدمات والواي فاي. احجز جولة.'],
+  ru: ['Аренда комнат в Калгари | Calgary Rooms', 'Меблированные комнаты в аренду в Белтлайне и Хейсборо, Калгари. Коммунальные услуги и Wi-Fi включены. Запишитесь на просмотр.'],
+  uk: ['Оренда кімнат у Калгарі | Calgary Rooms', 'Мебльовані кімнати в оренду в Белтлайні та Гейсборо, Калгарі. Комунальні послуги та Wi-Fi включено. Запишіться на перегляд.'],
+};
+function languagePages() {
+  const URL = 'https://calgaryrooms.ca/';
+  const alt = ['en', ...Object.keys(PAGES)].map(l => `<link rel="alternate" hreflang="${l}" href="${URL}${l === 'en' ? '' : l + '/'}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${URL}">`;
+  let page = readFileSync('index.html', 'utf8').replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
+  writeFileSync('index.html', page);
+  for (const [l, [title, text]] of Object.entries(PAGES)) {
+    mkdirSync(l, {recursive: true});
+    writeFileSync(l + '/index.html', page
+      .replace('<html lang="en">', `<html lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
+      .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + text)
+      .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL}${l}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL}${l}/`)
+      .replace(/(src|href)="([\w-]+\.(?:js|svg|png))"/g, '$1="../$2"'));
+  }
+  writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...Object.keys(PAGES).map(l => l + '/')].map(p => `<url><loc>${URL}${p}</loc></url>`).join('') + '</urlset>\n');
+}
+
+if (process.argv[2] === 'pages') languagePages();
 if (process.argv[2] === 'run') {
+  languagePages();
   const problems = await site();
   try { await rooms(); } catch (e) { problems.push(e.message); }
   // What worked is saved. The note makes the run end as failed, so GitHub emails the owner.
