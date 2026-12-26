@@ -96,12 +96,12 @@ async function rooms() {
 }
 // One address per language, so Google can show the right one: calgaryrooms.ca/fr/, /ru/ and so on.
 const PAGES = {
-  fr: ['Chambres à louer à Calgary | Calgary Rooms', "Chambres meublées à louer à Beltline et Haysboro, Calgary. Services publics et Wi-Fi compris. Réservez une visite."],
-  es: ['Habitaciones en alquiler en Calgary | Calgary Rooms', 'Habitaciones amuebladas en Beltline y Haysboro, Calgary. Servicios y wifi incluidos. Reserva una visita.'],
-  zh: ['卡尔加里房间出租 | Calgary Rooms', '卡尔加里 Beltline 和 Haysboro 带家具房间出租，含水电和无线网络。预约看房。'],
-  ar: ['غرف للإيجار في كالغاري | Calgary Rooms', 'غرف مفروشة للإيجار في بيلتلاين وهايزبورو في كالغاري، تشمل الخدمات والواي فاي. احجز جولة.'],
-  ru: ['Аренда комнат в Калгари | Calgary Rooms', 'Меблированные комнаты в аренду в Белтлайне и Хейсборо, Калгари. Коммунальные услуги и Wi-Fi включены. Запишитесь на просмотр.'],
-  uk: ['Оренда кімнат у Калгарі | Calgary Rooms', 'Мебльовані кімнати в оренду в Белтлайні та Гейсборо, Калгарі. Комунальні послуги та Wi-Fi включено. Запишіться на перегляд.'],
+  fr: ['Chambres à louer à Calgary | Calgary Rooms', "Chambres meublées à louer au centre-ville de Calgary et dans le secteur Chinook. Services publics et Wi-Fi compris. Réservez une visite."],
+  es: ['Habitaciones en alquiler en Calgary | Calgary Rooms', 'Habitaciones amuebladas en el centro de Calgary y la zona de Chinook. Servicios y wifi incluidos. Reserva una visita.'],
+  zh: ['卡尔加里房间出租 | Calgary Rooms', '卡尔加里市中心和 Chinook 一带带家具房间出租，含水电和无线网络。预约看房。'],
+  ar: ['غرف للإيجار في كالغاري | Calgary Rooms', 'غرف مفروشة للإيجار في وسط كالغاري ومنطقة تشينوك، تشمل الخدمات والواي فاي. احجز جولة.'],
+  ru: ['Аренда комнат в Калгари | Calgary Rooms', 'Меблированные комнаты в аренду в центре Калгари и в районе Chinook. Коммунальные услуги и Wi-Fi включены. Запишитесь на просмотр.'],
+  uk: ['Оренда кімнат у Калгарі | Calgary Rooms', 'Мебльовані кімнати в оренду в центрі Калгарі та в районі Chinook. Комунальні послуги та Wi-Fi включено. Запишіться на перегляд.'],
 };
 function languagePages() {
   const URL = 'https://calgaryrooms.ca/';
