@@ -33,14 +33,14 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 <main id="top">
 <style>
 .hero{margin-top:-68px;padding-top:68px;background:linear-gradient(180deg,#fbd9ea,#fdf0f6 72%,#f8fcfd)}
-.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;padding-block:36px 24px}
-.hero .tx{display:grid;gap:18px;justify-items:start}.hero p{font-size:19px;max-width:32em}
-.hero svg{width:100%;height:auto;display:block;border-radius:34px;box-shadow:0 24px 60px #16224a2e}
-@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px 16px}}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;padding-block:20px 14px}
+.hero .tx{display:grid;gap:12px;justify-items:start}.hero h1{font-size:clamp(30px,3.3vw,42px)}.hero p{font-size:17px;line-height:1.45;max-width:34em}
+.hero svg{width:100%;height:clamp(190px,30vh,250px);display:block;border-radius:28px;box-shadow:0 12px 34px #16224a24}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);padding-block:18px 8px}.hero svg,.hero .cta{display:none}}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
 </style>
-<section class="hero"><div class="w"><div class="tx"><h1 data-t>Your room in Calgary, ready to live in</h1><p data-t>Furnished private and semi-private rooms in Beltline and Haysboro. Bed, desk, TV, Wi-Fi and utilities are already here. Bring your suitcase.</p><div class="cta"><a class="b p" href="#rooms" data-t>Choose a room</a><a class="b" id="hw" target="_blank" rel="noopener" data-t>Message us on WhatsApp</a></div></div>
-<svg viewBox="0 0 760 560" role="img" aria-label="Illustration of a woman reading in bed in a sunny furnished room, with Calgary and the mountains outside the window">
+<section class="hero"><div class="w"><div class="tx"><h1 data-t>Your room in Calgary, ready to live in</h1><p data-t>Furnished private and semi-private rooms in Beltline and Haysboro. Bed, desk, TV, Wi-Fi and utilities are already here. Bring your suitcase.</p><div class="cta"><a class="b" id="hw" target="_blank" rel="noopener" data-t>Message us on WhatsApp</a></div></div>
+<svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a woman reading in bed in a sunny furnished room, with Calgary and the mountains outside the window">
 <defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#8fdbe8"/><stop offset="1" stop-color="#ffe6d2"/></linearGradient><linearGradient id="wl" x2="1" y2="1"><stop stop-color="#fff3e8"/><stop offset="1" stop-color="#ffdfc8"/></linearGradient><clipPath id="wc"><rect x="92" y="62" width="318" height="232" rx="10"/></clipPath></defs>
 <rect width="760" height="560" fill="url(#wl)"/><rect y="448" width="760" height="112" fill="#e2b692"/><path d="M0 482H760M0 522H760" stroke="#cf9e78" stroke-width="2"/><rect y="438" width="760" height="12" fill="#fff"/>
 <g clip-path="url(#wc)"><rect x="92" y="62" width="318" height="232" fill="url(#sk)"/><circle cx="346" cy="118" r="26" fill="#fff6dc"/><path d="M92 226l48-44 34 28 52-58 46 50 38-32 52 48 48-30v108H92z" fill="#a9c3df"/><path d="M226 152l-20 24 14-3 9 9 10-11 9 4zM310 170l-16 16 14-2 8 6 12-6z" fill="#fff"/><g fill="#5b83ad"><path d="M92 236h34v60H92zM132 214h28v82h-28zM212 206h34v90h-34zM330 200h30v96h-30zM368 226h42v70h-42z"/></g><g fill="#2f5b8a"><path d="M154 240h34v60h-34zM240 226h40v72h-40zM300 236h40v60h-40z"/><path d="M196 164h5v136h-5zM187 160q11-20 23 0l-4 11h-15z"/></g><path d="M197 146h3v14h-3z" fill="#ff7a1a"/><g fill="#ffe7a8"><path d="M162 250h6v8h-6zM174 266h6v8h-6zM250 240h7v8h-7zM264 258h7v8h-7zM310 250h7v8h-7zM324 268h7v8h-7zM138 228h6v8h-6zM218 218h6v8h-6z"/></g></g>
@@ -54,20 +54,20 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 <g><rect x="196" y="392" width="84" height="10" rx="4" fill="#b9794c"/><path d="M206 402h8v98h-8zM262 402h8v98h-8z" fill="#a8663c"/><path d="M214 440h48v8h-48z" fill="#b9794c"/><path d="M236 350h6v42h-6z" fill="#16224a"/><path d="M216 350l10-36h26l10 36z" fill="#fff3c4"/><path d="M252 378h18v14h-18z" fill="#fff"/><path d="M270 381q8 3 0 8" fill="none" stroke="#fff" stroke-width="3"/></g>
 <ellipse cx="236" cy="528" rx="190" ry="20" fill="#e8e0fb"/><ellipse cx="236" cy="527" rx="150" ry="13" fill="none" stroke="#fff" stroke-width="4"/><g><rect x="58" y="424" width="70" height="92" rx="12" fill="#16224a"/><path d="M78 424v-22h30v22" fill="none" stroke="#16224a" stroke-width="6"/><path d="M76 436v68M93 436v68M110 436v68" stroke="#3a4b80" stroke-width="4"/><circle cx="72" cy="519" r="6" fill="#0b1330"/><circle cx="114" cy="519" r="6" fill="#0b1330"/></g></svg></div></section>
 <style>
-.flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px;border-radius:28px;background:linear-gradient(140deg,#fff,#ffffffb8);box-shadow:var(--rim);margin-block:22px 14px}
+.flt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr);gap:8px 14px;align-items:end;padding:12px 16px;border-radius:24px;background:linear-gradient(140deg,#fff,#ffffffb8);box-shadow:var(--rim);margin-block:10px 12px}
 .flt label,.lead label{display:grid;gap:5px;font-weight:650;font-size:15px}.flt select,.lead input,.lead select,.lead textarea{width:100%;min-height:48px;border:1px solid #16224a33;border-radius:15px;background:#fff;padding:8px 13px;font-size:16px;font-weight:450}
 .flt input[type=range]{width:100%;height:48px;accent-color:var(--or);margin:0}
 .ck{display:flex!important;flex-direction:row;align-items:center;gap:10px!important;min-height:44px;cursor:pointer}.ck input{width:22px!important;height:22px;min-height:0!important;flex:none;accent-color:var(--fu)}
-.wo{grid-column:1/-1}.wo span{font-size:16px}
-.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.wo{line-height:1.25}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
 .card{display:flex;flex-direction:column;border-radius:26px;background:#fff;box-shadow:0 8px 26px #16224a1c;overflow:hidden}.card svg{display:block;width:100%;height:auto}
 .card>div{padding:15px 18px 18px;display:grid;gap:7px;flex:1;align-content:start}.card .pr{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.card .pr small{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute)}.card p{font-size:16px}
 .card .ac{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}.card .b{flex:1 1 auto;min-height:44px;padding:6px 14px;font-size:16px}
 .no{grid-column:1/-1;padding:32px;border-radius:26px;background:var(--peach)}.more{display:flex;justify-content:center;margin-top:26px}
 #wn{background:#fbe4f0;border-radius:16px;padding:12px 16px;font-size:16px}
-@media(max-width:980px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.gr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.flt{grid-template-columns:repeat(2,minmax(0,1fr))}.wo{grid-column:1/-1}}@media(max-width:620px){.flt{padding:10px 12px}.flt label{gap:2px;font-size:14px}.flt select{min-height:44px}.flt input[type=range]{height:44px}.hero p{font-size:16px}}@media(max-width:620px){.gr{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="rooms" style="padding-top:36px"><div class="w"><h2 data-t>Choose your room</h2>
+<section class="band" id="rooms" style="padding-top:10px"><div class="w"><h2 style="font-size:26px" data-t>Choose your room</h2>
 <div class="flt"><label><span data-t>Area</span><select id="fa"><option value="" data-t>All areas</option></select></label><label><span data-t>Room</span><select id="ft"><option value="" data-t>Any room</option><option value="C" data-t>Compact, twin bed</option><option value="S" data-t>Smart, double bed</option><option value="G" data-t>Grande, more space</option><option value="M" data-t>Master, private washroom</option><option value="B" data-t>With a balcony</option></select></label><label><span data-t>Sort by</span><select id="fs"><option value="p" data-t>Lowest price</option><option value="q" data-t>Most space</option></select></label><label><span><span data-t>Up to</span> <b id="bv">$245</b> <span data-t>a week</span></span><input type="range" id="fb" min="150" max="245" step="5" value="245"></label>
 <label class="ck wo"><input type="checkbox" id="fw"><span data-t>I want a women-only apartment</span></label></div>
 <p id="wn" hidden data-t>We have women-only apartments. Pick any room style you like and book a tour: your request will tell us to offer you women-only apartments.</p>
@@ -117,7 +117,7 @@ const label=r=>NAME[r.k]+(r.bal?' '+t('with balcony'):'');
 const PAL=[['#fff0e3','#8fdce8','#ff9d57'],['#e4f6f9','#f7b9d6','#b8126f'],['#efe9fd','#ffc79f','#3bbdd3'],['#fdebf4','#a9c3df','#ff9d57'],['#fff6dd','#b7a4ea','#0f6c7d']];
 /* one drawing per room, built from its own features */
 const pic=r=>{const [w,b,a]=PAL[r.i%5],bw={C:104,S:140,G:158,M:158,T:158}[r.k],x=22,W=r.low?[196,34,84,30]:[196,36,84,78];
-return `<svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="${w}"/><rect y="180" width="400" height="50" fill="#dfb48f"/><rect y="175" width="400" height="6" fill="#fff"/>`+
+return `<svg viewBox="0 26 400 178" aria-hidden="true"><rect width="400" height="230" fill="${w}"/><rect y="180" width="400" height="50" fill="#dfb48f"/><rect y="175" width="400" height="6" fill="#fff"/>`+
 (r.bal?`<rect x="190" y="30" width="96" height="148" fill="#fff"/><rect x="197" y="37" width="82" height="141" fill="#aee5ef"/><path d="M197 128l22-24 16 16 20-28 24 30v56h-82z" fill="#8fb1d3"/><path d="M197 136h82M205 136v42M219 136v42M233 136v42M247 136v42M261 136v42" stroke="#16224a" stroke-width="3"/><path d="M238 37v141" stroke="#fff" stroke-width="6"/>`:
 `<rect x="${W[0]-6}" y="${W[1]-6}" width="${W[2]+12}" height="${W[3]+12}" rx="4" fill="#fff"/><rect x="${W[0]}" y="${W[1]}" width="${W[2]}" height="${W[3]}" fill="#aee5ef"/>${r.low?`<path d="M196 64v-10q10-8 20 0t20 0 20 0 24-2v12z" fill="#6dbb93"/>`:'<path d="M196 114V92l20-20 16 14 20-26 28 34v20z" fill="#8fb1d3"/><path d="M238 36v78" stroke="#fff" stroke-width="5"/>'}`)+
 `<rect x="${x}" y="104" width="10" height="92" rx="4" fill="#a8663c"/><rect x="${x}" y="160" width="${bw}" height="26" rx="5" fill="#b9794c"/><path d="M${x+4} 186h8v12h-8zM${x+bw-12} 186h8v12h-8z" fill="#8c5230"/><rect x="${x+8}" y="140" width="${bw-10}" height="26" rx="10" fill="#fff"/><rect x="${x+12}" y="122" width="38" height="26" rx="11" fill="#fff"/><path d="M${x+46} 144q8-12 24-10h${bw-92}q18 2 20 20v14H${x+46}z" fill="${b}"/>`+
