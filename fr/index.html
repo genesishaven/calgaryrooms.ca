@@ -183,10 +183,10 @@ return [...m.values()].map(l=>{const r=l[0],own=[...new Set(l.flatMap(x=>[...x.e
 if(!all.length&&near(r))all.push('photos/'+near(r).photo);return {...r,all,own:own.length,ex:+!!(own.length||POOL[key]),n:l.length,top:Math.max(...l.map(x=>x.top)),dates:[...new Set(l.map(x=>x.date))].sort()}})};
 const img=(r,p,a)=>`<img src="${H(src(p))}" alt="${H(a??title(r))}" width="720" height="480" loading="lazy">`;
 const title=r=>t({C:'Private room, twin bed',S:'Private room, double bed',G:'Private room',M:'Private room, own washroom',T:'Studio'}[r.k])+(r.bal?' '+t('with balcony'):'');
-const when=r=>r.dates[0]===''?t('Ask us for dates'):r.dates[0]<=new Date().toLocaleDateString('en-CA')?t('Available now'):t('Available by')+' '+date(r.dates[0]);
-/* availability badges: now, a date (with a waitlist when it is over 60 days away) or ask us */
-const avail=(r,all)=>{const d=r.dates[0],day=new Date().toLocaleDateString('en-CA'),far=d&&new Date(d)-Date.now()>60*864e5,b=(c,k,x)=>`<span class="${c}">${ik(k)}${x}</span>`;
-return `<div class="av">${!d?b('ask','date',t('Ask us for dates')):d<=day?b('now','ok',t('Available now')):b('on','date',t('Available by')+' '+(all?r.dates.map(date).join(' / '):date(d)))}${far?b('wl','wait',t('Waitlist open')):''}</div>`};
+const when=r=>{const d=r.dates.find(Boolean);return !d?t('Waitlist open'):d<=new Date().toLocaleDateString('en-CA')?t('Available now'):t('Available by')+' '+date(d)};
+/* availability badges: now, a date (with a waitlist when it is over 60 days away), or the waitlist alone when there is no date */
+const avail=(r,all)=>{const ds=r.dates.filter(Boolean),d=ds[0],day=new Date().toLocaleDateString('en-CA'),far=!d||ds.length<r.dates.length||new Date(d)-Date.now()>60*864e5,b=(c,k,x)=>`<span class="${c}">${ik(k)}${x}</span>`;
+return `<div class="av">${!d?'':d<=day?b('now','ok',t('Available now')):b('on','date',t('Available by')+' '+(all?ds.map(date).join(' / '):date(d)))}${far?b('wl','wait',t('Waitlist open')):''}</div>`};
 const label=r=>NAME[r.k]+(r.bal?' '+t('with balcony'):'');
 const PAL=[['#fff0e3','#8fdce8','#ff9d57'],['#e4f6f9','#f7b9d6','#b8126f'],['#efe9fd','#ffc79f','#3bbdd3'],['#fdebf4','#a9c3df','#ff9d57'],['#fff6dd','#b7a4ea','#0f6c7d']];
 /* one drawing per room, built from its own features */
