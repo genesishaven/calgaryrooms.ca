@@ -133,16 +133,32 @@ async function pictures(list) {
 }
 
 // When each room is really free, from its own booking calendar on genesishaven.com. The list there only shows dates up to 6 months away.
-// A room is free from the day the tenant leaves. A gap shorter than 4 weeks before the next tenant does not count as free. Those gaps are never written here: the repository is public, they are only shown in the admin panel.
+// A room is free from the day the tenant leaves. A gap shorter than 4 weeks before the next tenant does not count as free. Those gaps go to the admin panel only, encrypted.
 const day = d => d.toLocaleDateString('en-CA', {timeZone: 'America/Edmonton'}), plus = n => day(new Date(Date.now() + n * 864e5));
 export function firstFree(days, need = 28) {
   let start = '', n = 0, last = '';
   for (const d of days) { if (+d.active) { if (!n++) start = last || d.start; } else { if (n >= need) return start; n = 0; } last = d.start; }
   return n >= need ? start : '';
 }
+// Calgary Stampede, first and last night.
+const STAMPEDE = [['2027-07-09', '2027-07-18'], ['2028-07-07', '2028-07-16'], ['2029-07-06', '2029-07-15']];
+const next = d => { const x = new Date(d + 'T12:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
+export function spans(days, st, least = 2, most = 27) {
+  const gaps = [], free = []; let from = '', last = '';
+  for (const d of days) { if (+d.active) { if (!from) from = last || d.start; } else { if (from) free.push([from, d.start, 1]); from = ''; } last = d.start; }
+  if (from) free.push([from, next(last), 0]);
+  for (const [a, b, end] of free) { const n = Math.round((Date.parse(b) - Date.parse(a)) / 864e5); if (end && n >= least && n <= most) gaps.push([a, b]); }
+  return {gaps, st: st.flatMap(([a, z]) => free.map(([f, e]) => [f > a ? f : a, e < next(z) ? e : next(z)]).filter(([f, e]) => f < e))};
+}
+// For the owners only: sealed with the panel's public key, so nobody can read it from this public repository.
+async function seal(data) {
+  const jwk = await (await fetch('https://calgaryrooms-admin.samuk-oguz.workers.dev/key')).json(), c = crypto.subtle, b = x => Buffer.from(x).toString('base64');
+  const pub = await c.importKey('jwk', jwk, {name: 'RSA-OAEP', hash: 'SHA-256'}, false, ['wrapKey']), key = await c.generateKey({name: 'AES-GCM', length: 256}, true, ['encrypt']), iv = crypto.getRandomValues(new Uint8Array(12));
+  return JSON.stringify([b(await c.wrapKey('raw', key, pub, 'RSA-OAEP')), b(iv), b(await c.encrypt({name: 'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(data).padEnd(20000))))]) + '\n';
+}
 async function calendar(list, was) {
   const file = 'ids.json', ids = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}, today = day(new Date()), queue = [...list];
-  let bad = 0;
+  let bad = 0; const inner = [], st = STAMPEDE.filter(s => s[1] >= today && s[0] <= plus(365));
   const load = async (id, a, b) => {
     const j = JSON.parse(await get(`/user/space/availability/loadDates?id=${id}&start=${a}&end=${b}&for_single=1`));
     if (!Array.isArray(j) || j.length < 28 || !j[0].start) throw new Error('No calendar for room ' + id);
@@ -157,6 +173,7 @@ async function calendar(list, was) {
         ids[slug] = +m[1];
       }
       let days = await load(ids[slug], today, plus(365)), free = firstFree(days);
+      inner.push({slug, ...spans(days, st)});
       if (!free) free = firstFree(days.concat(await load(ids[slug], plus(366), plus(800))));
       // A room that is free today keeps the day it became free, so the file does not change every day.
       r[3] = free && free <= today && was[slug] && was[slug] <= today ? was[slug] : free;
@@ -165,6 +182,8 @@ async function calendar(list, was) {
   await Promise.all([work(), work(), work()]);
   writeFileSync(file, JSON.stringify(Object.fromEntries(list.filter(r => ids[r[4]]).map(r => [r[4], ids[r[4]]])), null, 1) + '\n');
   // Read by genesishaven.com too, for the badges on its room cards.
+  // The sealed file looks different every time, so it is renewed every 6 hours or when a date changed.
+  if (inner.length && (!existsSync('panel-data.txt') || new Date().getUTCHours() % 6 === 0 || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' || list.some(r => was[r[4]] !== r[3]))) try { writeFileSync('panel-data.txt', await seal({at: Date.now(), rooms: inner, bad, stampede: st})); } catch (e) { console.log('Panel data not written: ' + e.message); }
   writeFileSync('availability.json', JSON.stringify(Object.fromEntries(list.map(r => [r[4], r[3]])), null, 1) + '\n');
   console.log(`${list.filter(r => r[3] && r[3] <= today).length} rooms free today, ${bad} calendars not read`);
   return bad > list.length / 4 ? [`${bad} room calendars could not be read`] : [];
