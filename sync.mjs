@@ -132,6 +132,44 @@ async function pictures(list) {
   return problems;
 }
 
+// When each room is really free, from its own booking calendar on genesishaven.com. The list there only shows dates up to 6 months away.
+// A gap shorter than 4 weeks before the next tenant does not count as free.
+const day = d => d.toLocaleDateString('en-CA', {timeZone: 'America/Edmonton'}), plus = n => day(new Date(Date.now() + n * 864e5));
+export function firstFree(days, need = 28) {
+  let start = '', n = 0;
+  for (const d of days) { if (+d.active) { if (!n++) start = d.start; } else { if (n >= need) return start; n = 0; } }
+  return n >= need ? start : '';
+}
+async function calendar(list, was) {
+  const file = 'ids.json', ids = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}, today = day(new Date()), queue = [...list];
+  let bad = 0;
+  const load = async (id, a, b) => {
+    const j = JSON.parse(await get(`/user/space/availability/loadDates?id=${id}&start=${a}&end=${b}&for_single=1`));
+    if (!Array.isArray(j) || j.length < 28 || !j[0].start) throw new Error('No calendar for room ' + id);
+    return j;
+  };
+  const work = async () => { while (queue.length) {
+    const r = queue.shift(), slug = r[4];
+    try {
+      if (!ids[slug]) {
+        const html = await get('/space/' + slug), m = html.match(/bravo_booking_data\s*=\s*\{"id":(\d+)/) || html.match(/service_id"?\s*(?:value="|:)\s*"?(\d+)/) || html.match(/"id":(\d+)/);
+        if (!m) throw new Error('No room number on /space/' + slug);
+        ids[slug] = +m[1];
+      }
+      let days = await load(ids[slug], today, plus(365)), free = firstFree(days);
+      if (!free) free = firstFree(days.concat(await load(ids[slug], plus(366), plus(800))));
+      // A room that is free today keeps the day it became free, so the file does not change every day.
+      r[3] = free && free <= today && was[slug] && was[slug] <= today ? was[slug] : free;
+    } catch (e) { bad++; console.log(e.message); r[3] = r[3] || was[slug] || ''; }
+  } };
+  await Promise.all([work(), work(), work()]);
+  writeFileSync(file, JSON.stringify(Object.fromEntries(list.filter(r => ids[r[4]]).map(r => [r[4], ids[r[4]]])), null, 1) + '\n');
+  // Read by genesishaven.com too, for the badges on its room cards.
+  writeFileSync('availability.json', JSON.stringify(Object.fromEntries(list.map(r => [r[4], r[3]])), null, 1) + '\n');
+  console.log(`${list.filter(r => r[3] && r[3] <= today).length} rooms free today, ${bad} calendars not read`);
+  return bad > list.length / 4 ? [`${bad} room calendars could not be read`] : [];
+}
+
 async function rooms() {
   const seen = new Map();
   for (let page = 1; page <= 40; page++) {
@@ -145,7 +183,9 @@ async function rooms() {
   console.log(`Found ${found.length} rooms, the site had ${had}`);
   // A broken or half-loaded page must never empty the site.
   if (found.length < 5 || found.length < had / 2) throw new Error('Too few rooms found, keeping the current list');
+  const was = existsSync('availability.json') ? JSON.parse(readFileSync('availability.json', 'utf8')) : {};
   const problems = await pictures(found);
+  problems.push(...await calendar(found, was));
   writeFileSync('rooms.js', '// Written by sync.mjs from genesishaven.com. Change rooms there, not here.\n'
     + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/, photo in photos/ or empty]\n'
     + 'const ROOMS=[\n' + found.map(r => JSON.stringify(r)).join(',\n') + '\n];\n');
