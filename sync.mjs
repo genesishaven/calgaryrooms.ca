@@ -133,12 +133,15 @@ async function pictures(list) {
 }
 
 // When each room is really free, from its own booking calendar on genesishaven.com. The list there only shows dates up to 6 months away.
-// A gap shorter than 4 weeks before the next tenant does not count as free.
+// A room is free from the day the tenant leaves. A gap shorter than 4 weeks before the next tenant is a short stay, not free.
 const day = d => d.toLocaleDateString('en-CA', {timeZone: 'America/Edmonton'}), plus = n => day(new Date(Date.now() + n * 864e5));
-export function firstFree(days, need = 28) {
-  let start = '', n = 0;
-  for (const d of days) { if (+d.active) { if (!n++) start = d.start; } else { if (n >= need) return start; n = 0; } }
-  return n >= need ? start : '';
+export function gaps(days, need = 28, least = 4) {
+  let start = '', n = 0, last = '', short = null;
+  for (const d of days) {
+    if (+d.active) { if (!n++) start = last || d.start; } else { if (n >= need) return {free: start, short}; if (n >= least && !short) short = [start, d.start]; n = 0; }
+    last = d.start;
+  }
+  return {free: n >= need ? start : '', short};
 }
 async function calendar(list, was) {
   const file = 'ids.json', ids = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}, today = day(new Date()), queue = [...list];
@@ -156,8 +159,9 @@ async function calendar(list, was) {
         if (!m) throw new Error('No room number on /space/' + slug);
         ids[slug] = +m[1];
       }
-      let days = await load(ids[slug], today, plus(365)), free = firstFree(days);
-      if (!free) free = firstFree(days.concat(await load(ids[slug], plus(366), plus(800))));
+      let days = await load(ids[slug], today, plus(365)), {free, short} = gaps(days);
+      if (!free) ({free, short} = gaps(days.concat(await load(ids[slug], plus(366), plus(800)))));
+      r[8] = short;
       // A room that is free today keeps the day it became free, so the file does not change every day.
       r[3] = free && free <= today && was[slug] && was[slug] <= today ? was[slug] : free;
     } catch (e) { bad++; console.log(e.message); r[3] = r[3] || was[slug] || ''; }
@@ -165,11 +169,13 @@ async function calendar(list, was) {
   await Promise.all([work(), work(), work()]);
   writeFileSync(file, JSON.stringify(Object.fromEntries(list.filter(r => ids[r[4]]).map(r => [r[4], ids[r[4]]])), null, 1) + '\n');
   // Read by genesishaven.com too, for the badges on its room cards.
-  writeFileSync('availability.json', JSON.stringify(Object.fromEntries(list.map(r => [r[4], r[3]])), null, 1) + '\n');
+  writeFileSync('availability.json', JSON.stringify({...Object.fromEntries(list.map(r => [r[4], r[3]])), short: Object.fromEntries(list.filter(r => r[8]).map(r => [r[4], r[8]]))}, null, 1) + '\n');
   console.log(`${list.filter(r => r[3] && r[3] <= today).length} rooms free today, ${bad} calendars not read`);
   return bad > list.length / 4 ? [`${bad} room calendars could not be read`] : [];
 }
 
+// Kitchen, washroom and gym photos, shown after the room's own photos for every room of the apartment.
+const SHARED = {'chelsea-1509': ['grande-haven-calgary-20', 'grande-haven-calgary-21', 'smart-haven-with-balcony-calgary-7', 'compact-haven-calgary-9']};
 async function rooms() {
   const seen = new Map();
   for (let page = 1; page <= 40; page++) {
@@ -184,10 +190,14 @@ async function rooms() {
   // A broken or half-loaded page must never empty the site.
   if (found.length < 5 || found.length < had / 2) throw new Error('Too few rooms found, keeping the current list');
   const was = existsSync('availability.json') ? JSON.parse(readFileSync('availability.json', 'utf8')) : {};
+  // Rooms with their own photos in rooms/ use those, not the ones on genesishaven.com.
+  const mine = existsSync('rooms') ? readdirSync('rooms') : [];
+  for (const r of found) { r[6] = mine.filter(f => f.replace(/-\d+\.webp$/, '') === r[4] && /-\d+\.webp$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', {numeric: true})).map(f => 'rooms/' + f); if (r[6].length) for (const [suite, slugs] of Object.entries(SHARED)) if (slugs.includes(r[4])) r[6].push(...mine.filter(f => f.startsWith(suite + '-shared-')).sort().map(f => 'rooms/' + f)); r[7] = 0; r[8] = null; if (r[6].length) r[5] = ''; }
   const problems = await pictures(found);
+  for (const r of found) if (r[6].length) r[5] = '../' + r[6][0];
   problems.push(...await calendar(found, was));
   writeFileSync('rooms.js', '// Written by sync.mjs from genesishaven.com. Change rooms there, not here.\n'
-    + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/, photo in photos/ or empty]\n'
+    + '// [type, area, price per week, "Available by" date, page on genesishaven.com/space/, photo in photos/ or empty, own photos, featured, short stay from and to]\n'
     + 'const ROOMS=[\n' + found.map(r => JSON.stringify(r)).join(',\n') + '\n];\n');
   return problems;
 }
