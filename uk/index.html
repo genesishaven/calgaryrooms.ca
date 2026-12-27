@@ -161,7 +161,7 @@ html,body{overflow-x:clip}@media(max-width:1420px){html:is([lang=fr],[lang=es],[
 @media(prefers-reduced-transparency:reduce){.av span{background:#fff}}
 @media(prefers-reduced-transparency:reduce){:root{--g:#fff;--gb:none}.top,#sh{background:#fff}}
 </style>
-<script src="../rooms.js?v=1710285296"></script><script src="../site.js?v=3669782932"></script><script src="../cfg.js?v=3887394079"></script><script src="../lang.js?v=1476548233"></script>
+<script src="../rooms.js?v=1710285296"></script><script src="../site.js?v=3669782932"></script><script src="../cfg.js?v=3887394079"></script><script src="../lang.js?v=2720099293"></script>
 <script>
 {
 const $=i=>document.getElementById(i),H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -246,7 +246,8 @@ const msg=()=>{const r=R[$('lr').value===''?-1:$('lr').value],n=$('ln').value.tr
 const send=()=>{const q=encodeURIComponent(msg());$('sw').href='https://wa.me/'+TEL+'?text='+q;$('ss').href='sms:+'+TEL+'?&body='+q;$('se').href='mailto:'+SITE.email+'?subject='+encodeURIComponent('Room tour, Calgary Rooms')+'&body='+q;save()};
 const F=['fa','ft','fs','fb','fw','ln','ld','lr','lw','lm'],save=()=>{try{sessionStorage.cr2=JSON.stringify(F.map(i=>$(i).type=='checkbox'?$(i).checked:$(i).value))}catch{}};
 const EL=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent,e.dataset.t]);
-const lang=l=>{L=l in IX?l:'en';$('lang').value=L;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';EL.forEach(([e,s,k])=>{const o=k&&CFG.text?.[k];if(e.isConnected)e.textContent=o&&(o[L]||o.en)||t(s)});[...$('fa').options].forEach(o=>o.textContent=t(o.value||'All areas'));inc();faq();opts();con();draw();send();try{localStorage.crl=L}catch{}};
+window.VD={t:s=>t(s),title:r=>title(r),H:s=>H(s),BASE,rooms:()=>R};
+const lang=l=>{L=l in IX?l:'en';$('lang').value=L;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';EL.forEach(([e,s,k])=>{const o=k&&CFG.text?.[k];if(e.isConnected)e.textContent=o&&(o[L]||o.en)||t(s)});[...$('fa').options].forEach(o=>o.textContent=t(o.value||'All areas'));inc();faq();opts();con();draw();send();try{localStorage.crl=L}catch{};window.vids?.()};
 const go=i=>$(i).scrollIntoView(),wom=v=>{$('fw').checked=$('lw').checked=v};
 $('lang').onchange=e=>lang(e.target.value);
 ['fa','ft','fs','fb'].forEach(i=>$(i).addEventListener('input',()=>{shown=N;draw();save()}));
@@ -270,4 +271,4 @@ document.addEventListener('cfg',()=>{const v=R[$('lr').value]?.url;build();range
 let l0='en',sv;try{const own=document.documentElement.lang;l0=own!='en'?own:localStorage.crl||navigator.language.slice(0,2);sv=JSON.parse(sessionStorage.cr2||'null')}catch{}
 opts();if(sv)F.forEach((i,k)=>{if($(i).type=='checkbox')$(i).checked=sv[k];else $(i).value=sv[k]});lang(l0);
 }
-</script><script src="../slider.js?v=3441738939"></script><script src="../quote.js?v=1873570691"></script><script src="../chat.js?v=2540489634"></script><script>startCfg()</script></body></html>
+</script><script src="../video.js?v=2514020193"></script><script src="../slider.js?v=3441738939"></script><script src="../quote.js?v=1873570691"></script><script src="../chat.js?v=2540489634"></script><script>startCfg()</script></body></html>
