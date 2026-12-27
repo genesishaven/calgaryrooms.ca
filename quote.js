@@ -26,12 +26,14 @@ body:has(.cb:not([hidden])) .qp.tz{inset-block-end:86px}
 @media(prefers-reduced-transparency:reduce){.qp,.qp.tz{background:#fffffff2}.qt{background:#c4127a}}
 @media print{.qt,.qp{display:none!important}}`;document.head.append(css);
 const base=document.querySelector('script[src*="quote.js"]').src.replace(/quote\.js.*/,'');
-const tab=el('button','qt'),low=()=>Math.min(...ROOMS.map(r=>r[2]));tab.type='button';tab.setAttribute('aria-expanded','false');
+const tab=el('button','qt'),low=()=>{const p=match();return Math.min(...(p.length?p:ROOMS.map(r=>r[2])))};tab.type='button';tab.setAttribute('aria-expanded','false');
 const box=el('section','qp');box.hidden=true;box.setAttribute('role','dialog');document.body.append(tab,box);
 const v={a:'',k:'',d:'',w:false};
 const X='<button type="button" class="x"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 const head=()=>`${X}<div class="hd"><img src="${base}icon.svg?v=2" alt=""><h2>${t('Find my room')}</h2></div>`;
-const match=()=>ROOMS.filter(r=>(!v.a||(AREAS[r[1]]||r[1])==v.a)&&(!v.k||r[0][0]==v.k)).map(r=>r[2]);
+/* only rooms that are free by the chosen date (or within 60 days) count for the price: rented rooms are not offered */
+const free=r=>{const l=v.d||new Date(Date.now()+60*864e5).toISOString().slice(0,10);return !r[3]||r[3]<=l};
+const match=()=>ROOMS.filter(r=>free(r)&&(!v.a||(AREAS[r[1]]||r[1])==v.a)&&(!v.k||r[0][0]==v.k)).map(r=>r[2]);
 const text=()=>{const p=match(),lo=Math.min(...p),hi=Math.max(...p);return ['Hi, I am looking for a room.','Area: '+(v.a||'any'),'Room: '+(v.k?KIND[v.k]:'any'),v.d&&'Move-in date: '+v.d,v.w&&'I want a women-only apartment.',p.length&&'Price I saw on calgaryrooms.ca: $'+lo+(hi>lo?' to $'+hi:'')+' a week'].filter(Boolean).join('\n')};
 const update=()=>{const p=match(),e=box.querySelector('.qe');if(!e)return;const lo=Math.min(...p),hi=Math.max(...p),m=(x,y)=>`<bdi dir="ltr">$${x}${y>x?' - $'+y:''}</bdi>`;
 e.innerHTML=p.length?`<span>${t('Your estimate')}</span><b>${m(lo,hi)} <small>${t('a week')}</small></b>`:`<span>${t('No room like this right now. Send it to us and we will look for you.')}</span>`;
