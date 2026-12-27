@@ -95,7 +95,6 @@ const DICT={
 "Basement level":["Au sous-sol", "En el sótano", "地下层", "في الطابق السفلي", "Цокольный этаж", "Цокольний поверх"],
 "Available by":["Disponible d'ici le", "Disponible para el", "可入住日期", "متاحة بحلول", "Доступна к", "Доступна до"],
 "Featured":["En vedette", "Destacada", "精选", "مميزة", "Рекомендуем", "Рекомендуємо"],
-"Short stay":["Court séjour", "Estancia corta", "短租", "إقامة قصيرة", "На короткий срок", "На короткий термін"],
 "Available now":["Disponible maintenant", "Disponible ahora", "现可入住", "متاحة الآن", "Свободна сейчас", "Вільна зараз"],
 "Waitlist open":["Liste d'attente ouverte", "Lista de espera abierta", "可加入候补名单", "قائمة الانتظار مفتوحة", "Открыт лист ожидания", "Відкрито лист очікування"],
 "Ask us for dates":["Demandez-nous les dates", "Pregúntanos las fechas", "请咨询入住日期", "اسألنا عن المواعيد", "Уточните даты у нас", "Запитайте нас про дати"],
