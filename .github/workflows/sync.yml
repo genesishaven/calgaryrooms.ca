@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # the newest copy, also when this run waited for another one
       - run: node sync.mjs run
         env:
           GH_TOKEN: ${{ github.token }}
@@ -28,7 +30,8 @@ jobs:
           git config user.name "calgaryrooms-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update rooms from genesishaven.com"
-          git push
+          # If someone uploaded files meanwhile, put this update on top of theirs.
+          git push || { git fetch --unshallow origin main || git fetch origin main; git rebase -X theirs origin/main; git push; }
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
       - name: Report anything that could not be copied
         run: if [ -f /tmp/problems ]; then cat /tmp/problems; exit 1; fi
