@@ -55,23 +55,5 @@
  "smart-haven-haysboro": "2027-06-30",
  "grande-haven-haysboro": "2027-06-30",
  "grand-haven-calgary": "2027-03-31",
- "grand-haven-haysboro": "2027-08-31",
- "short": {
-  "compact-haven-calgary-9": [
-   "2026-12-27",
-   "2026-12-31"
-  ],
-  "compact-haven-calgary-8": [
-   "2026-12-27",
-   "2027-01-01"
-  ],
-  "grande-haven-calgary-19": [
-   "2026-12-27",
-   "2027-01-01"
-  ],
-  "grande-haven-calgary-10": [
-   "2026-12-27",
-   "2027-01-01"
-  ]
- }
+ "grand-haven-haysboro": "2027-08-31"
 }
