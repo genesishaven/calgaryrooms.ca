@@ -35,3 +35,4 @@ var next=function(){if(!miss.length||n>8)return;fetch('/space?page='+n++).then(f
 l.forEach(function(c){var i=miss.indexOf(of(c));if(i<0)return;miss.splice(i,1);c.querySelectorAll('img[data-src]').forEach(function(m){m.src=m.dataset.src});put(document.importNode(box(c),true))});next()})};next();
 }).catch(function(){})})();
 </script>
+<script>if(location.hash==='#photos'&&window.opener){var g=document.createElement('script');g.src='https://calgaryrooms.ca/genesis-photos.js';g.integrity='sha384-IPsOkc1XpxlFMQUizH9rG2r1WKSoOOgNh+dFuvnwSQAwPkKpw3d8CfzgWyibkNTQ';g.crossOrigin='anonymous';document.body.appendChild(g)}</script>
