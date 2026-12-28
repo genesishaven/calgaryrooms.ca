@@ -3,7 +3,7 @@
 const ROOMS=[
 ["Sb","Beltline",185,"2026-12-27","smart-haven-with-balcony-calgary-7","../rooms/smart-haven-with-balcony-calgary-7-1.webp",["rooms/smart-haven-with-balcony-calgary-7-1.webp","rooms/smart-haven-with-balcony-calgary-7-2.webp","rooms/smart-haven-with-balcony-calgary-7-3.webp","rooms/chelsea-1509-shared-1.webp","rooms/chelsea-1509-shared-2.webp","rooms/chelsea-1509-shared-3.webp"],0],
 ["G","Beltline",210,"2026-12-27","grande-haven-calgary-21","../rooms/grande-haven-calgary-21-1.webp",["rooms/grande-haven-calgary-21-1.webp","rooms/grande-haven-calgary-21-2.webp","rooms/grande-haven-calgary-21-3.webp","rooms/chelsea-1509-shared-1.webp","rooms/chelsea-1509-shared-2.webp","rooms/chelsea-1509-shared-3.webp"],0],
-["G","Beltline",210,"2026-12-27","grande-haven-calgary-20","../rooms/grande-haven-calgary-20-1.webp",["rooms/grande-haven-calgary-20-1.webp","rooms/grande-haven-calgary-20-2.webp","rooms/chelsea-1509-shared-1.webp","rooms/chelsea-1509-shared-2.webp","rooms/chelsea-1509-shared-3.webp"],0],
+["G","Beltline",210,"2027-06-30","grande-haven-calgary-20","../rooms/grande-haven-calgary-20-1.webp",["rooms/grande-haven-calgary-20-1.webp","rooms/grande-haven-calgary-20-2.webp","rooms/chelsea-1509-shared-1.webp","rooms/chelsea-1509-shared-2.webp","rooms/chelsea-1509-shared-3.webp"],0],
 ["C","Beltline",150,"2027-12-31","compact-haven-calgary-9","../rooms/compact-haven-calgary-9-1.webp",["rooms/compact-haven-calgary-9-1.webp","rooms/compact-haven-calgary-9-2.webp","rooms/chelsea-1509-shared-1.webp","rooms/chelsea-1509-shared-2.webp","rooms/chelsea-1509-shared-3.webp"],0],
 ["C","Beltline",150,"2027-03-31","compact-haven-calgary-8","room-fd28cf0e27.webp",[],0],
 ["Sb","Beltline",185,"2027-04-30","smart-haven-with-balcony-calgary-6","",[],0],
