@@ -53,7 +53,14 @@ if(window.GHN&&GHN.rooms){R=GHN.rooms.map(function(r){return{k:r.kind,a:r.area,p
 (function(){
 if(!/genesishaven\.com$/.test(location.hostname)||/^\/(admin|user)(\/|$)/.test(location.pathname))return;
 var H=['smart-loyal-calgary', 'smart-haven-calgary-3', 'smart-haven-haysboro', 'grande-haven-haysboro', 'grand-haven-calgary', 'grand-haven-haysboro', 'compact-haven-downtown-calgary', 'grande-haven-compact-haven-calgary', 'compact-haven-calgary-8', 'compact-haven-calgary-9'],D=document;function slug(h){var m=/\/space\/([a-z0-9-]+)/.exec(h||'');return m?m[1]:''}
-if(H.indexOf(slug(location.pathname))>=0&&!D.querySelector('a[href*="/admin"]')){location.replace('/space');return}
+/* a hidden room opens only with its private link (?k=...). Only the fingerprint of each key is here, not the key. Google is told to forget these pages. */
+var P={'smart-loyal-calgary':'6a3e24cf35dfe14256ad25100606bcd57d08bb5be05eb08915065af4da5cd456','smart-haven-calgary-3':'060b113f01f6798fa937f83b209b87d1d03a37296c74973ddffe368ad2c1ffb7','smart-haven-haysboro':'b583f7029e6855936fa14807b1657fa646b55771bf34e3e386cee8a4c9e78807','grande-haven-haysboro':'edd22684c194e606fa56c13f57c9a0566ef1b26d7a42b0fc9c0707f70792423f','grand-haven-calgary':'1c8646c8fc822223b9e5db33773284b9cffc5bcfec746854905efd0bcc58d460','grand-haven-haysboro':'3a18a0189a877321edf01908178c50f727b60443943cbd2bf011de1491de3755','compact-haven-downtown-calgary':'895904aee048f451a6d4ab27dd969bcf748fa8f338d49bb5f7def1012eca140e','grande-haven-compact-haven-calgary':'8b2a46493e0362596a0395981bf3fe19bcc5fc7effc9fe3904d382406858a830','compact-haven-calgary-8':'bb5df6f7907d0b1acb41b3f26bef15ca277e9922f1ad68c603044e8b1db2e5a4','compact-haven-calgary-9':'6ef59d5dec6a3adc397921b01915af8e4bdf2658c8ee7bacb019508b9eba1be5'},me=slug(location.pathname);
+if(H.indexOf(me)>=0&&!D.querySelector('a[href*="/admin"]')){
+var mt=D.createElement('meta');mt.name='robots';mt.content='noindex,nofollow,noarchive';D.head.appendChild(mt);
+var k=(/[?&]k=([a-z0-9]{6,40})/.exec(location.search)||[])[1],go=function(){location.replace('/space')};
+if(!k||!window.crypto||!crypto.subtle){go();return}
+D.documentElement.style.visibility='hidden';
+crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){var h=[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('');if(h===P[me])D.documentElement.style.visibility='';else go()},go)}
 function clean(){[].forEach.call(D.querySelectorAll('a[href*="/space/"]'),function(a){if(H.indexOf(slug(a.getAttribute('href')))<0)return;var c=a.closest('.owl-item')||a.closest('[class*="col-"]')||a.closest('.item-loop');if(c&&c.querySelectorAll('h3').length<2)c.style.display='none'});
 [].forEach.call(D.querySelectorAll('li'),function(l){if(!l.querySelector('ul')&&/^\s*basement/i.test(l.textContent)&&l.querySelector('a[href*="/space"]'))l.style.display='none'})}
 clean();new MutationObserver(function(){clearTimeout(clean.t);clean.t=setTimeout(clean,60)}).observe(D.body,{childList:true,subtree:true});
