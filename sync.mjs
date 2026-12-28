@@ -234,6 +234,32 @@ function texts() {
   const list = [...readFileSync('index.html', 'utf8').matchAll(/ data-t="([a-z]\d+)"[^>]*>([^<]+)</g)].map(([, id, en]) => { en = decode(en); return {id, en, ...Object.fromEntries(langs.map((l, i) => [l, dict[en]?.[i] || '']))}; });
   writeFileSync('texts.json', JSON.stringify(list) + '\n');
 }
+// Search engines and AI assistants often read the page without running its scripts. So the rooms, prices and answers are also written into the page itself.
+// The page's own script replaces these two lists as soon as it runs.
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export function plain() {
+  const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date()), m = new Map();
+  for (const [k, a, price, date] of list) { const x = [k, a, price].join('|'), g = m.get(x) || {k, area: {Beltline: 'Downtown', Haysboro: 'Chinook area'}[a] || a, price, n: 0, date: ''}; g.n++; if (date && (!g.date || date < g.date)) g.date = date; m.set(x, g); }
+  return [...m.values()].sort((x, y) => (x.date || '9').localeCompare(y.date || '9') || x.price - y.price).map(g => ({...g,
+    name: ({C: 'Private room, twin bed', S: 'Private room, double bed', G: 'Private room', M: 'Private room, own washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' with balcony' : ''),
+    when: !g.date ? 'Waitlist open' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
+}
+const free = r => r.n > 1 ? `${r.n} rooms at this price, ${r.date ? 'the first one ' + r.when[0].toLowerCase() + r.when.slice(1) : 'waitlist open'}.` : r.when + '.';
+function forRobots(page) {
+  const URL = 'https://calgaryrooms.ca/', list = plain(), {faq, phone, email} = readSite(), ans = l => l.map(x => x[1]).join(' ');
+  const cards = list.map(r => `<article class="card"><div class="cb"><h3>${esc(r.name)}</h3><p class="pr">$${r.price} <small>a week</small></p><p>${esc(r.area)}, Calgary. For one person. ${free(r)}</p></div></article>`).join('');
+  const quest = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a.map(([k, x]) => k === 'li' ? `<ul><li>${esc(x)}</li></ul>` : `<p>${esc(x)}</p>`).join('').replace(/<\/ul><ul>/g, '')}</div></details>`).join('');
+  const ld = [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Calgary Rooms', url: URL, inLanguage: ['en', ...Object.keys(PAGES)]},
+    {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Rooms for rent in Calgary', numberOfItems: list.length, itemListElement: list.map((r, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'Offer', name: `${r.name}, ${r.area}, Calgary`, url: URL + '#rooms', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', ...(r.date ? {availabilityStarts: r.date} : {}), priceSpecification: {'@type': 'UnitPriceSpecification', price: r.price, priceCurrency: 'CAD', unitCode: 'WEE'}, itemOffered: {'@type': 'Room', name: r.name, address: {'@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA'}}}}))},
+    {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans(a)}}))}];
+  const put = (id, html) => { const re = new RegExp(`(id="${id}">)(?:<!--s-->[\\s\\S]*?<!--/s-->)?`); if (!re.test(page)) throw new Error('No place for ' + id); page = page.replace(re, (_, a) => `${a}<!--s-->${html}<!--/s-->`); };
+  put('gr', cards); put('fl', quest);
+  page = page.replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '').replace('</head>', () => `<script type="application/ld+json" id="ld">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+  // A short guide for AI assistants, see llmstxt.org
+  const pages = dir => (existsSync(dir) ? readdirSync(dir) : []).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => { const h = readFileSync(dir + '/' + f, 'utf8'), g = re => decode((h.match(re) || [])[1] || ''); return /name="robots" content="[^"]*noindex/.test(h) ? '' : `- [${g(/<title>([^<]*)/).replace(/ \| Calgary Rooms$/, '')}](${URL}${dir}/${f.slice(0, -5)}): ${g(/name="description" content="([^"]*)/)}`; }).filter(Boolean).join('\n');
+  writeFileSync('llms.txt', `# Calgary Rooms\n\n> ${decode(page.match(/name="description" content="([^"]*)/)[1])}\n\nCalgary Rooms belongs to Genesis Haven Inc. (https://www.genesishaven.com/). Every room is private and for one person. Prices are in Canadian dollars, per week. This file is renewed from the live room list.\n\n- Website: ${URL}\n- Phone and WhatsApp: ${phone}\n- Email: ${email}\n\n## Rooms and prices\n\n${list.map(r => `- ${r.name}, ${r.area}, Calgary: $${r.price} a week. ${free(r)}`).join('\n')}\n\n## Questions and answers\n\n${faq.map(([q, a]) => `### ${q}\n\n${a.map(([k, x]) => (k === 'li' ? '- ' : '') + x).join('\n')}`).join('\n\n')}\n\n## Areas\n\n${pages('areas')}\n\n## Near your school\n\n${pages('near')}\n\n## Guides\n\n${pages('guides')}\n\n## Blog\n\n${pages('blog')}\n`);
+  return page;
+}
 function languagePages() {
   texts();
   const URL = 'https://calgaryrooms.ca/';
@@ -241,7 +267,8 @@ function languagePages() {
   let page = readFileSync('index.html', 'utf8').replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
   // A number that changes with the file, so visitors never mix an old file with a new page.
   page = page.replace(/src="([\w-]+\.js)(?:\?v=\d+)?"/g, (_, f) => `src="${f}?v=${parseInt(createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8), 16)}"`);
-  writeFileSync('index.html', page);
+  writeFileSync('index.html', forRobots(page));
+  page = page.replace(/<!--s-->[\s\S]*?<!--\/s-->/g, '').replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '');
   for (const [l, [title, text]] of Object.entries(PAGES)) {
     mkdirSync(l, {recursive: true});
     writeFileSync(l + '/index.html', page
@@ -255,6 +282,15 @@ function languagePages() {
   writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...Object.keys(PAGES).map(l => l + '/')].map(p => `<url><loc>${URL}${p}</loc></url>`).join('') + '</urlset>\n');
 }
 
+// Tells Bing and the other IndexNow search engines which pages changed. ChatGPT and Copilot search use Bing too.
+async function announce(files) {
+  const key = '02ba2095ae18d37856d2246968c5a3f0', all = readdirSync('.').filter(f => /^sitemap.*\.xml$/.test(f)).flatMap(f => [...readFileSync(f, 'utf8').matchAll(/<loc>([^<]*)/g)].map(m => m[1]));
+  const url = f => 'https://calgaryrooms.ca/' + f.replace(/index\.html$/, '').replace(/\.html$/, ''), list = files.length ? all.filter(u => files.map(url).includes(u)) : all;
+  if (!list.length) return console.log('Nothing to announce');
+  const res = await fetch('https://api.indexnow.org/indexnow', {method: 'POST', headers: {'Content-Type': 'application/json; charset=utf-8'}, body: JSON.stringify({host: 'calgaryrooms.ca', key, urlList: list})});
+  console.log(`IndexNow answered ${res.status} for ${list.length} pages`);
+}
+if (process.argv[2] === 'announce') await announce(process.argv.slice(3)).catch(e => console.log('Not announced: ' + e.message));
 if (process.argv[2] === 'pages') languagePages();
 if (process.argv[2] === 'run') {
   const problems = await site();
