@@ -1,10 +1,11 @@
 // Connects the page to the admin panel. With CFG_URL empty the page works on its own.
 const CFG_URL='https://calgaryrooms-admin.samuk-oguz.workers.dev';
 const ADDRESS='60 Panatella St NW, Calgary';
-const CFG={},SITE_ALL={...SITE};
+const CFG={},ROOMS_ALL=ROOMS.map(r=>[...r]),SITE_ALL={...SITE};
 const useCfg=c=>{
   for(const k in CFG)delete CFG[k];Object.assign(CFG,c);
-  /* what the owners change for single rooms is worked into rooms.js by sync.mjs, every hour */
+  /* prices, dates and photos changed in the panel arrive here at once, already summed up per room type */
+  const list=c.types?.length?c.types:ROOMS_ALL;ROOMS.splice(0,ROOMS.length,...list.map(r=>[...r]));
   SITE.phone=c.phone||SITE_ALL.phone;SITE.email=c.email||SITE_ALL.email;
   document.dispatchEvent(new Event('cfg'));
 };
