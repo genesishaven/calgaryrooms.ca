@@ -33,5 +33,11 @@ jobs:
           # If someone uploaded files meanwhile, put this update on top of theirs.
           git push || { git fetch --unshallow origin main || git fetch origin main; git rebase -X theirs origin/main; git push; }
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          git diff --name-only HEAD~1 -- '*.html' | sort > /tmp/changed
+      - name: Tell the search engines what changed
+        # A run started by hand announces every page, and so does the first run on Mondays.
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date -u +%u%H)" = 109 ]; then sleep 60; node sync.mjs announce
+          elif [ -s /tmp/changed ]; then sleep 60; node sync.mjs announce $(cat /tmp/changed); fi
       - name: Report anything that could not be copied
         run: if [ -f /tmp/problems ]; then cat /tmp/problems; exit 1; fi
