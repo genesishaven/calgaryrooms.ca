@@ -46,5 +46,9 @@ const ROOMS=[
 ["Sb","Beltline",185,"2027-05-31","smart-haven-with-balcony-downtown-calgary","",[],0],
 ["G","Beltline",210,"2027-08-31","grande-haven-downtown-calgary","",[],0],
 ["G","Beltline",210,"2027-04-30","grande-haven-downtown-calgary-1","",[],0],
-["Su","Haysboro",175,"2027-06-30","b-smart-haven-calgary","",[],0]
+["Su","Haysboro",175,"2027-06-30","b-smart-haven-calgary","",[],0],
+["S","Haysboro",180,"2027-06-30","smart-haven-haysboro","",[],0],
+["G","Haysboro",210,"2027-06-30","grande-haven-haysboro","",[],0],
+["G","Haysboro",210,"2027-03-31","grand-haven-calgary","",[],0],
+["G","Haysboro",210,"2027-08-31","grand-haven-haysboro","",[],0]
 ];
