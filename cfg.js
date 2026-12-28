@@ -12,7 +12,10 @@ const useCfg=c=>{
 /* a copy of a request goes to the panel, so none gets lost. One visit keeps one entry. */
 const lead=d=>{if(!CFG_URL)return;let id;try{id=sessionStorage.crv||=crypto.randomUUID()}catch{id=crypto.randomUUID()}
   fetch(CFG_URL+'/lead',{method:'POST',keepalive:true,body:JSON.stringify({id,lang:document.documentElement.lang,...d})}).catch(()=>{})};
-const hit=k=>{if(CFG_URL)fetch(CFG_URL+'/hit',{method:'POST',keepalive:true,body:k}).catch(()=>{})};
+/* anonymous visit count for the panel: page, language and the site they came from */
+const hit=k=>{if(!CFG_URL)return;let id,r='';try{id=sessionStorage.crv||=crypto.randomUUID()}catch{return}
+  const u=new URLSearchParams(location.search);try{r=u.get('utm_source')||(u.has('fbclid')?'facebook':new URL(document.referrer).hostname)}catch{}if(r.endsWith('calgaryrooms.ca'))r='';
+  fetch(CFG_URL+'/hit',{method:'POST',keepalive:true,body:JSON.stringify({k,id,r,p:location.pathname,l:document.documentElement.lang})}).catch(()=>{})};
 const startCfg=()=>{if(!CFG_URL)return;
   try{const c=JSON.parse(localStorage.crc||'null');if(c)useCfg(c)}catch{}
   fetch(CFG_URL+'/site').then(r=>r.ok?r.json():Promise.reject()).then(c=>{const s=JSON.stringify(c);let old;try{old=localStorage.crc;localStorage.crc=s}catch{}if(s!==old)useCfg(c)}).catch(()=>{});

@@ -12,3 +12,9 @@ document.querySelectorAll('.rw').forEach(w=>{if(typeof ROOMS==='undefined')retur
   const extra=[r.k.includes('b')?'Balcony':'',''].filter(Boolean).join(' · ');
   return `<a class="rt" href="${up}#rooms"><img src="${up}gallery/${im}.webp" alt="" loading="lazy" width="720" height="480"><div><b>${r.k.includes('u')?'B - ':''}${NAME[t]||'Room'}</b><span>${AREA[r.a]||r.a} · ${BED[t]||''}${extra?' · '+extra:''}</span><em>from $${r.min} a week</em></div></a>`}).join('')});
 })();
+/* visit count, the same as cfg.js on the home page */
+(()=>{const hit=k=>{let id,r='';try{id=sessionStorage.crv||=crypto.randomUUID()}catch{return}
+  const u=new URLSearchParams(location.search);try{r=u.get('utm_source')||(u.has('fbclid')?'facebook':new URL(document.referrer).hostname)}catch{}if(r.endsWith('calgaryrooms.ca'))r='';
+  fetch('https://calgaryrooms-admin.samuk-oguz.workers.dev'+'/hit',{method:'POST',keepalive:true,body:JSON.stringify({k,id,r,p:location.pathname,l:document.documentElement.lang})}).catch(()=>{})};
+let seen;try{seen=sessionStorage.crh;sessionStorage.crh=1}catch{}hit(seen?'view':'visit');
+document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"],a[href*="whatsapp.com"]'))hit('whatsapp')})})();
