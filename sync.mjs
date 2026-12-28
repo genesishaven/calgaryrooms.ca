@@ -116,7 +116,7 @@ async function pictures(list) {
     const file = `photos/${name}.webp`;
     if (!existsSync(file)) try { await picture(`https://images.unsplash.com/photo-${id}?w=2000&q=85&fm=jpg`, file, w, h); } catch (e) { problems.push(e.message); }
   }
-  for (const [name, file] of Object.entries(CHINOOK)) if (!existsSync(`gallery/${name}.webp`)) try { await picture(`${BASE}/uploads/0000/7/2025/07/13/${file}.webp`, `gallery/${name}.webp`, 720, 480); } catch (e) { problems.push(e.message); }
+  for (const [name, file] of Object.entries(CHINOOK)) if (!existsSync(`gallery/${name}.webp`)) try { await picture(`${BASE}/uploads/0000/7/2025/07/${file.includes('/') ? file : '13/' + file}.webp`, `gallery/${name}.webp`, 720, 480); } catch (e) { problems.push(e.message); }
   const used = new Set(Object.keys(PICTURES).map(n => n + '.webp'));
   // One photo on several room types is a stand-in, so only the simplest type keeps it: a shared space must not pass for a private room.
   const rank = r => 'CSTGM'.indexOf(r[0][0]), low = {};
@@ -204,13 +204,13 @@ const TYPES = {
 };
 const AREAS = {Beltline: 'Downtown', Haysboro: 'Chinook area'};
 // Photos of the main floor in the Chinook area, copied once from genesishaven.com
-const CHINOOK = {'s-c1': 'img-3660-medium', 's-c2': 'img-3654-medium', 's-c3': 'img-1029-medium', 'g-c4': 'img-1013-medium', 'g-c5': 'img-1032', 'g-c6': 'img-1041-medium', 'g-c7': 'img-3165-medium', 'g-c8': 'img-3477-medium'};
+const CHINOOK = {'s-c1': '14/img-3660-medium', 's-c2': '14/img-3654-medium', 's-c3': 'img-1029-medium', 'g-c4': 'img-1013-medium', 'g-c5': 'img-1032', 'g-c6': 'img-1041-medium', 'g-c7': 'img-3165-medium', 'g-c8': 'img-3477-medium'};
 // rows: every single room. changes: what the owners set for single rooms in the admin panel.
 export function byType(rows, changes = {}) {
   const live = rows.filter(r => !changes[r[4]]?.hide).map(r => { const x = changes[r[4]] || {}; return {kind: r[0], area: AREAS[r[1]] || r[1], price: +x.price || r[2], date: x.date === undefined ? r[3] : x.date, photos: x.photos || [], top: x.top ? 1 : 0}; });
   return Object.entries(TYPES).map(([slug, [kind, im, area = 'Downtown']]) => {
     const l = live.filter(r => r.kind === kind && r.area === area); if (!l.length) return null; // a "B -" room (kind ends in u) is sent to people by our staff only
-    const all = [...new Set([...l.flatMap(r => r.photos), ...im.map(n => `gallery/${n}.webp`)])].slice(0, 8);
+    const all = [...new Set([...l.flatMap(r => r.photos), ...im.map(n => `gallery/${n}.webp`).filter(f => existsSync(f))])].slice(0, 8);
     return [kind, area, Math.min(...l.map(r => r.price)), l.map(r => r.date).filter(Boolean).sort()[0] || '', slug, '', all, Math.max(...l.map(r => r.top))];
   }).filter(Boolean);
 }

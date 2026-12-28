@@ -8,6 +8,6 @@ const ROOMS=[
 ["G","Downtown",210,"2026-12-27","grande-haven","",["gallery/g-d10.webp","gallery/g-d5.webp","gallery/g-d3.webp","gallery/g-d8.webp","gallery/g-d2.webp","gallery/g-d1.webp"],0],
 ["Gb","Downtown",220,"2027-04-30","grande-haven-with-balcony","",["gallery/g-d9.webp","gallery/g-d7.webp","gallery/g-d4.webp"],0],
 ["M","Downtown",240,"2027-06-30","master-bedroom-private-washroom","",["gallery/m-d1.webp","gallery/m-d3.webp"],0],
-["S","Chinook area",180,"2027-06-30","smart-haven-chinook","",["gallery/s-c1.webp","gallery/s-c2.webp","gallery/s-c3.webp"],0],
+["S","Chinook area",180,"2027-06-30","smart-haven-chinook","",["gallery/s-c3.webp"],0],
 ["G","Chinook area",210,"2027-03-31","grande-haven-chinook","",["gallery/g-c4.webp","gallery/g-c5.webp","gallery/g-c6.webp","gallery/g-c7.webp","gallery/g-c8.webp"],0]
 ];
