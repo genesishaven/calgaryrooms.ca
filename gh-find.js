@@ -1,7 +1,7 @@
 /* "Find my room" tab and card */
 (function(){
 if(window.ghQuote||/^\/(admin|user|login|register|password|booking|lease|gateway|email|verify)(\/|$)/.test(location.pathname))return;window.ghQuote=1;
-var EVERY=180,WA='15872000601',MAIL='booking@genesishaven.com',R=[],D=document,K='ghq';
+var EVERY=180,WA='15872000601',TX=window.GH_SMS||WA,MAIL='booking@genesishaven.com',R=[],D=document,K='ghq';
 var KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'Master, private washroom'};
 var st={s:0,no:0,sent:0};try{var o=JSON.parse(sessionStorage.getItem(K)||'{}');for(var k in o)st[k]=o[k]}catch(e){}
 function keep(){try{sessionStorage.setItem(K,JSON.stringify(st))}catch(e){}}
@@ -30,7 +30,7 @@ function match(){var t=new Date();t.setDate(t.getDate()+60);var lim=v.d||t.toISO
 function update(){var p=match(),e=$('.ghq-e');if(!e)return;var lo=Math.min.apply(0,p),hi=Math.max.apply(0,p),pr=p.length?'$'+lo+(hi>lo?' \u2013 $'+hi:''):'';
 e.innerHTML=pr?'Your estimate<b>'+pr+' <small>a week</small></b>':'Send us your choice and we will reply with a price.';
 var m=['Hi, I am looking for a room.','Area: '+(v.a||'any'),'Room: '+(v.k?KIND[v.k]:'any')];if(v.d)m.push('Move-in date: '+v.d);if(v.w)m.push('I would like a female-only apartment.');if(pr)m.push('Price I saw on genesishaven.com: '+pr+' a week');
-var q=encodeURIComponent(m.join('\n')),a=box.querySelectorAll('.ghq-b a');a[0].href='https://wa.me/'+WA+'?text='+q;a[1].href='sms:+'+WA+'?&body='+q;a[2].href='mailto:'+MAIL+'?subject='+encodeURIComponent('Looking for a room')+'&body='+q}
+var q=encodeURIComponent(m.join('\n')),a=box.querySelectorAll('.ghq-b a');a[0].href='https://wa.me/'+WA+'?text='+q;a[1].href='sms:+'+TX+'?&body='+q;a[2].href='mailto:'+MAIL+'?subject='+encodeURIComponent('Looking for a room')+'&body='+q}
 function opts(list,cur){return list.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===cur?' selected':'')+'>'+x[1]+'</option>'}).join('')}
 function form(){var A=[],i;for(i=0;i<R.length;i++)if(A.indexOf(R[i].a)<0)A.push(R[i].a);
 box.className='ghq-c';box.innerHTML=X+'<h2>Find my room</h2><div class="ghq-g"><label>Area<select name="a">'+opts([['','All areas']].concat(A.map(function(a){return[a,a]})),v.a)+'</select></label><label>Move-in date<input type="date" name="d" value="'+v.d+'"></label><label class="f">Room<select name="k">'+opts([['','Any room']].concat(Object.keys(KIND).map(function(k){return[k,KIND[k]]})),v.k)+'</select></label><label class="k f"><input type="checkbox" name="w"'+(v.w?' checked':'')+'>I want a female-only apartment</label><div class="ghq-e" aria-live="polite"></div></div><p class="ghq-n">Deposit and a one-time service fee are extra. Our team confirms the final price and dates.</p><div class="ghq-b"><a class="p" target="_blank" rel="noopener">WhatsApp</a><a>Text</a><a>Email</a></div>';
