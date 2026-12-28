@@ -65,7 +65,7 @@ const get = async path => {
 };
 const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: []}; } };
 
-const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/10 business days/gi, '10 days');
+const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/10 business days/gi, '10 days').replace(/Guarantor/g, 'Co-signer').replace(/guarantor/g, 'co-signer');
 async function site() {
   const old = readSite(), problems = [];
   const next = {phone: old.phone, email: old.email, faq: old.faq};
@@ -78,7 +78,7 @@ async function site() {
     const faq = parseFaq(await get('/page/faq'));
     if (faq.length < 5 || faq.length < old.faq.length / 2) throw new Error(`Only ${faq.length} questions found, keeping the current ones`);
     // On this site every room is described as private, with a smart bookshelf division where there is one.
-    next.faq = faq.map(([q, l]) => [q, l.map(([k, s]) => [k, own(s)])]);
+    next.faq = faq.map(([q, l]) => [own(q), l.map(([k, s]) => [k, own(s)])]);
   } catch (e) { problems.push(e.message); }
   console.log(`${next.faq.length} questions, ${next.phone}, ${next.email}`);
   writeFileSync('site.js', '// Written by sync.mjs from genesishaven.com (questions and contact pages). Change them there, not here.\nconst SITE=' + JSON.stringify(next, null, 1) + ';\n');

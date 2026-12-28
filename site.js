@@ -109,7 +109,7 @@ const SITE={
     ],
     [
      "li",
-     "Guarantor information (if applicable)"
+     "Co-signer information (if applicable)"
     ],
     [
      "p",
