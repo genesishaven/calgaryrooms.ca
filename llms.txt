@@ -1,6 +1,6 @@
 # Calgary Rooms
 
-> Furnished private rooms in downtown Calgary and the Chinook area. Utilities and Wi-Fi included. Choose a room, book a tour and move in with your suitcase.
+> Furnished private rooms in prime Calgary locations. Utilities and Wi-Fi included. Choose a room type, book a tour and move in with your suitcase.
 
 Calgary Rooms belongs to Genesis Haven Inc. (https://www.genesishaven.com/). Every room is private and for one person. Prices are in Canadian dollars, per week. This file is renewed from the live room list.
 
@@ -10,14 +10,13 @@ Calgary Rooms belongs to Genesis Haven Inc. (https://www.genesishaven.com/). Eve
 
 ## Rooms and prices
 
-- Private room, Downtown, Calgary: $210 a week. 20 rooms at this price, the first one available now.
-- Private room, double bed, Downtown, Calgary: $180 a week. 5 rooms at this price, the first one available by 2027-02-28.
-- Private room, twin bed, Downtown, Calgary: $175 a week. 3 rooms at this price, the first one available by 2027-03-31.
-- Private room, double bed with balcony, Downtown, Calgary: $185 a week. 10 rooms at this price, the first one available by 2027-03-31.
-- Private room with balcony, Downtown, Calgary: $220 a week. Available by 2027-04-30.
-- Private room, twin bed with balcony, Downtown, Calgary: $180 a week. 4 rooms at this price, the first one available by 2027-05-31.
-- Private room, double bed, Chinook area, Calgary: $175 a week. Available by 2027-06-30.
-- Private room, own washroom, Downtown, Calgary: $240 a week. 3 rooms at this price, the first one available by 2027-06-30.
+- Compact Haven, Downtown, Calgary: private room with a twin bed, from $175 a week. Available by 2027-03-31.
+- Compact Haven With Balcony, Downtown, Calgary: private room with a twin bed, from $180 a week. Available by 2027-05-31.
+- Smart Haven, Downtown, Calgary: private room with a double bed, from $180 a week. Available by 2027-02-28.
+- Smart Haven With Balcony, Downtown, Calgary: private room with a double bed, from $185 a week. Available by 2027-03-31.
+- Grande Haven, Downtown, Calgary: private room with a double or full-size bed, from $210 a week. Available now.
+- Grande Haven With Balcony, Downtown, Calgary: private room with a double or full-size bed, from $220 a week. Available by 2027-04-30.
+- Master Bedroom With A Private Washroom, Downtown, Calgary: private room with your own washroom, from $240 a week. Available by 2027-06-30.
 
 ## Questions and answers
 

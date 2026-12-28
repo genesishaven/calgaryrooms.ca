@@ -46,7 +46,7 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)hide(i
 function busy(){var a=D.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||D.querySelector('.modal.show')}
 setInterval(function(){if(D.hidden||!box.hidden||st.sent||st.no>=3)return;st.s++;if(st.s%5===0)keep();if(st.s>=EVERY&&!busy())show(tease)},1000);
 /* weekly prices: the room list that is copied from this site; without it the card still works, with no estimate */
-if(window.GHN&&GHN.rooms){R=GHN.rooms.map(function(r){return{k:r.kind,a:r.area,p:r.price,d:r.from}})}else fetch('https://calgaryrooms.ca/rooms.js').then(function(r){return r.ok?r.text():''}).then(function(t){var m,re=/^\["([CSGM])[bu]*","([A-Za-z .'-]{2,40})",(\d{2,4}),"([\d-]*)"/gm;while(m=re.exec(t))R.push({k:m[1],a:m[2],p:+m[3],d:m[4]});if(!box.hidden&&!isTease())form()}).catch(function(){});
+if(window.GHN&&GHN.rooms){R=GHN.rooms.map(function(r){return{k:r.kind,a:r.area,p:r.price,d:r.from}})}else fetch('https://calgaryrooms.ca/tab.js').then(function(r){return r.ok?r.text():''}).then(function(t){var m,re=/^\["([CSGM])[bu]*","([A-Za-z .'-]{2,40})",(\d{2,4}),"([\d-]*)"/gm;while(m=re.exec(t))R.push({k:m[1],a:m[2],p:+m[3],d:m[4]});if(!box.hidden&&!isTease())form()}).catch(function(){});
 })();
 
 /* genesishaven.com only: rooms that are not offered on the public site (owner, Dec 27, 2026). They stay as they are in the admin panel. */
