@@ -6,13 +6,16 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileS
 
 const BASE = 'https://www.genesishaven.com';
 
+// Never shown on the public sites (owner, Dec 27, 2026): rooms without a window to the outside, and in Haysboro every room except the one with a window.
+export const HIDDEN = ["smart-loyal-calgary", "smart-haven-calgary-3", "smart-haven-haysboro", "grande-haven-haysboro", "grand-haven-calgary", "grand-haven-haysboro", "compact-haven-downtown-calgary", "grande-haven-compact-haven-calgary", "compact-haven-calgary-8", "compact-haven-calgary-9"];
+
 export function parse(html) {
   const text = s => s.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
   const parts = html.split(/<div[^>]*class="[^"]*place-content[^"]*"[^>]*>/);
   const rooms = [];
   for (let i = 1; i < parts.length; i++) {
     const link = parts[i].match(/<h3[^>]*>[\s\S]*?href="[^"]*?\/space\/([a-z0-9-]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/);
-    if (!link) continue;
+    if (!link || HIDDEN.includes(link[1])) continue;
     const body = text(parts[i]);
     const prices = [...body.split('/week')[0].matchAll(/\$\s*([\d,]+)/g)];
     const place = text(parts[i].split('</h3>')[1] || '').match(/([A-Z][A-Za-z .']*?) - (Calgary|Edmonton|Vancouver)\b/);

@@ -2,8 +2,6 @@
  "smart-haven-with-balcony-calgary-7": "2027-06-30",
  "grande-haven-calgary-21": "2026-12-27",
  "grande-haven-calgary-20": "2027-06-30",
- "compact-haven-calgary-9": "2027-12-31",
- "compact-haven-calgary-8": "2027-03-31",
  "smart-haven-with-balcony-calgary-6": "2027-04-30",
  "grande-haven-calgary-19": "2028-01-31",
  "grande-haven-calgary-18": "2027-03-31",
@@ -21,7 +19,6 @@
  "grande-haven-calgary": "2027-04-30",
  "smart-haven-with-balcony-calgary-5": "2027-03-31",
  "grande-haven-calgary-13": "2027-01-31",
- "grande-haven-compact-haven-calgary": "2027-05-31",
  "grande-haven-calgary-12": "2027-02-28",
  "compact-haven-with-balcony-calgary": "2027-08-31",
  "smart-haven-with-balcony-calgary": "2027-07-31",
@@ -45,15 +42,8 @@
  "smart-haven-calgary-2": "2027-12-31",
  "grande-haven-calgary-10": "2027-06-30",
  "grande-haven-calgary-11": "2027-04-30",
- "compact-haven-downtown-calgary": "2027-04-30",
  "smart-haven-with-balcony-downtown-calgary": "2027-05-31",
  "grande-haven-downtown-calgary": "2027-08-31",
  "grande-haven-downtown-calgary-1": "2027-04-30",
- "b-smart-haven-calgary": "2027-06-30",
- "smart-loyal-calgary": "2027-06-30",
- "smart-haven-calgary-3": "2027-04-30",
- "smart-haven-haysboro": "2027-06-30",
- "grande-haven-haysboro": "2027-06-30",
- "grand-haven-calgary": "2027-03-31",
- "grand-haven-haysboro": "2027-08-31"
+ "b-smart-haven-calgary": "2027-06-30"
 }

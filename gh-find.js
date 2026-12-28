@@ -6,7 +6,7 @@ var KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'
 var st={s:0,no:0,sent:0};try{var o=JSON.parse(sessionStorage.getItem(K)||'{}');for(var k in o)st[k]=o[k]}catch(e){}
 function keep(){try{sessionStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 var css=D.createElement('style');css.textContent=
-'.ghq-t{position:fixed;top:50%;right:0;z-index:990;transform:translateY(-50%);border:0;padding:18px 11px;min-width:46px;border-radius:16px 0 0 16px;background:linear-gradient(180deg,#ff9a3d,#f97316);color:#14213d;font:700 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(20,33,61,.22);cursor:pointer;transition:padding .2s}'+
+'.ghq-t{position:fixed;top:50%;right:0;z-index:990;transform:translateY(-50%);border:0;padding:18px 11px;min-width:46px;border-radius:16px 0 0 16px;background:linear-gradient(180deg,#5fe0f2,#1fbdd9);color:#14213d;font:700 16px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(20,33,61,.22);cursor:pointer;transition:padding .2s}'+
 '.ghq-t span{writing-mode:vertical-rl;transform:rotate(180deg);display:block;white-space:nowrap}.ghq-t:hover{padding-right:17px}.ghq-t:focus-visible,.ghq-c button:focus-visible,.ghq-c a:focus-visible{outline:3px solid #14213d;outline-offset:2px}'+
 '.ghq-c{position:fixed;top:50%;right:62px;z-index:995;transform:translateY(-50%);width:min(350px,calc(100vw - 32px));max-height:calc(100vh - 24px);overflow:auto;padding:20px;border-radius:28px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);color:#14213d;font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(20,33,61,.07),0 24px 60px rgba(20,33,61,.26);opacity:0;transition:opacity .3s}'+
 '.ghq-c,.ghq-c *,.ghq-t{box-sizing:border-box}.ghq-g label{min-width:0}'+
@@ -16,8 +16,8 @@ var css=D.createElement('style');css.textContent=
 '.ghq-g{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.ghq-g label{display:block;margin:0;font-weight:600;font-size:14px;color:#14213d}.ghq-g .f{grid-column:1/-1}'+
 '.ghq-g select,.ghq-g input[type=date]{display:block;width:100%;height:46px;margin-top:4px;padding:6px 10px;border:1px solid rgba(20,33,61,.22);border-radius:14px;background:#fff;color:#14213d;font-size:16px;font-weight:400;-webkit-appearance:auto;appearance:auto}'+
 '.ghq-g .k{display:flex;align-items:center;gap:9px;font-size:15px}.ghq-g .k input{width:20px;height:20px;flex:none;margin:0}'+
-'.ghq-e{grid-column:1/-1;border-radius:18px;padding:11px 15px;background:rgba(249,115,22,.13);font-size:14px}.ghq-e b{display:block;font-size:24px;line-height:1.25}.ghq-e b small{font-size:15px;font-weight:600}'+
-'.ghq-b{display:flex;gap:8px;margin-top:14px}.ghq-b>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:999px;border:0;background:rgba(20,33,61,.08);color:#14213d!important;font-weight:600;font-size:15px;text-decoration:none!important;cursor:pointer}.ghq-b .p{background:linear-gradient(180deg,#ff9a3d,#f97316);flex:1.4}'+
+'.ghq-e{grid-column:1/-1;border-radius:18px;padding:11px 15px;background:rgba(31,189,217,.16);font-size:14px}.ghq-e b{display:block;font-size:24px;line-height:1.25}.ghq-e b small{font-size:15px;font-weight:600}'+
+'.ghq-b{display:flex;gap:8px;margin-top:14px}.ghq-b>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:999px;border:0;background:rgba(20,33,61,.08);color:#14213d!important;font-weight:600;font-size:15px;text-decoration:none!important;cursor:pointer}.ghq-b .p{background:linear-gradient(180deg,#5fe0f2,#1fbdd9);flex:1.4}'+
 '.ghq-n{font-size:13px!important;color:#4a5673!important}'+
 '@media(max-width:620px){.ghq-t{padding:14px 7px;min-width:36px;font-size:14px;border-radius:13px 0 0 13px}.ghq-c,.ghq-c.z{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;width:auto;transform:none}}@media print{.ghq-t,.ghq-c{display:none}}@media(prefers-reduced-motion:reduce){.ghq-t,.ghq-c{transition:none}}';
 D.head.appendChild(css);
@@ -47,4 +47,14 @@ function busy(){var a=D.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test
 setInterval(function(){if(D.hidden||!box.hidden||st.sent||st.no>=3)return;st.s++;if(st.s%5===0)keep();if(st.s>=EVERY&&!busy())show(tease)},1000);
 /* weekly prices: the room list that is copied from this site; without it the card still works, with no estimate */
 if(window.GHN&&GHN.rooms){R=GHN.rooms.map(function(r){return{k:r.kind,a:r.area,p:r.price,d:r.from}})}else fetch('https://calgaryrooms.ca/rooms.js').then(function(r){return r.ok?r.text():''}).then(function(t){var m,re=/^\["([CSGM])[bu]*","([A-Za-z .'-]{2,40})",(\d{2,4}),"([\d-]*)"/gm;while(m=re.exec(t))R.push({k:m[1],a:m[2],p:+m[3],d:m[4]});if(!box.hidden&&!isTease())form()}).catch(function(){});
+})();
+
+/* genesishaven.com only: rooms that are not offered on the public site (owner, Dec 27, 2026). They stay as they are in the admin panel. */
+(function(){
+if(!/genesishaven\.com$/.test(location.hostname)||/^\/(admin|user)(\/|$)/.test(location.pathname))return;
+var H=['smart-loyal-calgary', 'smart-haven-calgary-3', 'smart-haven-haysboro', 'grande-haven-haysboro', 'grand-haven-calgary', 'grand-haven-haysboro', 'compact-haven-downtown-calgary', 'grande-haven-compact-haven-calgary', 'compact-haven-calgary-8', 'compact-haven-calgary-9'],D=document;function slug(h){var m=/\/space\/([a-z0-9-]+)/.exec(h||'');return m?m[1]:''}
+if(H.indexOf(slug(location.pathname))>=0&&!D.querySelector('a[href*="/admin"]')){location.replace('/space');return}
+function clean(){[].forEach.call(D.querySelectorAll('a[href*="/space/"]'),function(a){if(H.indexOf(slug(a.getAttribute('href')))<0)return;var c=a.closest('.owl-item')||a.closest('[class*="col-"]')||a.closest('.item-loop');if(c&&c.querySelectorAll('h3').length<2)c.style.display='none'});
+[].forEach.call(D.querySelectorAll('li'),function(l){if(!l.querySelector('ul')&&/^\s*basement/i.test(l.textContent)&&l.querySelector('a[href*="/space"]'))l.style.display='none'})}
+clean();new MutationObserver(function(){clearTimeout(clean.t);clean.t=setTimeout(clean,60)}).observe(D.body,{childList:true,subtree:true});
 })();
