@@ -2,7 +2,7 @@
 (function(){
 if(window.ghQuote||/^\/(admin|user|login|register|password|booking|lease|gateway|email|verify)(\/|$)/.test(location.pathname))return;window.ghQuote=1;
 var EVERY=180,WA='15872000601',TX=window.GH_SMS||WA,MAIL='booking@genesishaven.com',R=[],D=document,K='ghq';
-var KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'Master, private washroom'};
+var KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'Master, private toilet'};
 var st={s:0,no:0,sent:0};try{var o=JSON.parse(sessionStorage.getItem(K)||'{}');for(var k in o)st[k]=o[k]}catch(e){}
 function keep(){try{sessionStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 var css=D.createElement('style');css.textContent=

@@ -1,6 +1,6 @@
 /* Room tiles on guide pages. Reads ROOMS from rooms.js (synced from genesishaven.com). */
 (()=>{
-const NAME={C:'Compact Haven',S:'Smart Haven',G:'Grande Haven',M:'Master Bedroom'},BED={C:'Twin bed',S:'Double bed',G:'More space',M:'Private washroom'};
+const NAME={C:'Compact Haven',S:'Smart Haven',G:'Grande Haven',M:'Master Bedroom'},BED={C:'Twin bed',S:'Double bed',G:'More space',M:'Private toilet'};
 const up=document.querySelector('link[href*="pages.css"]').getAttribute('href').replace(/pages\.css.*/,'');
 document.querySelectorAll('.rw').forEach(w=>{if(typeof ROOMS==='undefined')return w.remove();
  const area=w.dataset.area,types=w.dataset.types,g={};

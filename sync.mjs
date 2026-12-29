@@ -66,7 +66,7 @@ const get = async (path, from) => {
 };
 const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: []}; } };
 
-const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/10 business days/gi, '10 days').replace(/Guarantor/g, 'Co-signer').replace(/guarantor/g, 'co-signer');
+const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/Select units offer ensuite master bedrooms with private bathrooms[^.]*\./gi, 'Master bedrooms have a private toilet; the shower is shared.').replace(/10 business days/gi, '10 days').replace(/Guarantor/g, 'Co-signer').replace(/guarantor/g, 'co-signer');
 async function site() {
   const old = readSite(), problems = [];
   const next = {phone: old.phone, email: old.email, faq: old.faq};
@@ -277,7 +277,7 @@ export function plain() {
   const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date());
   return list.map(([k, area, price, date]) => ({k, area, price, date})).map(g => ({...g,
     name: ({C: 'Compact Haven', S: 'Smart Haven', G: 'Grande Haven', M: 'Master Bedroom With A Private Washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' With Balcony' : ''),
-    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double or full-size bed', M: 'Private room with your own washroom', T: 'Studio with a full-size bed'})[g.k[0]],
+    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double or full-size bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a full-size bed'})[g.k[0]],
     when: !g.date ? 'Waitlist open' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
 }
 const free = r => r.when + '.';

@@ -167,7 +167,7 @@ const SITE={
    [
     [
      "p",
-     "Unless otherwise noted in the listing, bathrooms are shared with 1–2 other roommates. Select units offer ensuite master bedrooms with private bathrooms—please check availability."
+     "Unless otherwise noted in the listing, bathrooms are shared with 1–2 other roommates. Master bedrooms have a private toilet; the shower is shared."
     ]
    ]
   ],

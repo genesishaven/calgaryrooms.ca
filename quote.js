@@ -2,7 +2,7 @@
 // Prices come from rooms.js. The request goes out by WhatsApp or email, and a copy to the admin panel when it is connected.
 {
 const IX={fr:0,es:1,zh:2,ar:3,ru:4,uk:5},lg=()=>document.documentElement.lang.slice(0,2),t=s=>lg() in IX?(DICT[s]?.[IX[lg()]]??s):s;
-const KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'Master, private washroom'};
+const KIND={C:'Compact, twin bed',S:'Smart, double bed',G:'Grande, more space',M:'Master, private toilet'};
 const el=(tag,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;return e};
 let st={s:0,no:0,sent:0};try{st={...st,...JSON.parse(sessionStorage.crq||'{}')}}catch{}
 const keep=()=>{try{sessionStorage.crq=JSON.stringify(st)}catch{}};
