@@ -35,7 +35,7 @@ const head=()=>`${X}<div class="hd"><img src="${base}icon.svg?v=2" alt=""><h2>${
 const free=r=>{const l=v.d||new Date(Date.now()+60*864e5).toISOString().slice(0,10);return !r[3]||r[3]<=l};
 const areas=()=>[...new Set(ROOMS.map(r=>r[1]))];
 const match=()=>ROOMS.filter(r=>free(r)&&(!v.a||r[1]==v.a)&&(!v.k||r[0][0]==v.k)).map(r=>r[2]);
-const text=()=>{const p=match(),lo=Math.min(...p),hi=Math.max(...p);return ['Hi, I am looking for a room.',v.a&&'Area: '+v.a,'Room type: '+(v.k?KIND[v.k]:'any'),v.d&&'Move-in date: '+v.d,v.w&&'I want a women-only apartment.',p.length&&'Price I saw on calgaryrooms.ca: $'+lo+(hi>lo?' to $'+hi:'')+' a week'].filter(Boolean).join('\n')};
+const text=()=>{const p=match(),lo=Math.min(...p),hi=Math.max(...p);return ['Hi, I am looking for a room.',v.a&&'Area: '+v.a,'Room: '+(v.k?KIND[v.k]:'any'),v.d&&'Move-in date: '+v.d,v.w&&'I want a women-only apartment.',p.length&&'Price I saw on calgaryrooms.ca: $'+lo+(hi>lo?' to $'+hi:'')+' a week'].filter(Boolean).join('\n')};
 const update=()=>{const p=match(),e=box.querySelector('.qe');if(!e)return;const lo=Math.min(...p),hi=Math.max(...p),m=(x,y)=>`<bdi dir="ltr">$${x}${y>x?' - $'+y:''}</bdi>`;
 e.innerHTML=p.length?`<span>${t('Your estimate')}</span><b>${m(lo,hi)} <small>${t('a week')}</small></b>`:`<span>${t('No room like this right now. Send it to us and we will look for you.')}</span>`;
 const q=encodeURIComponent(text()),n=SITE.phone.replace(/\D/g,''),[a,c]=box.querySelectorAll('.go a');a.href='https://wa.me/'+n+'?text='+q;c.href='mailto:'+SITE.email+'?subject='+encodeURIComponent('Looking for a room, Calgary Rooms')+'&body='+q};
