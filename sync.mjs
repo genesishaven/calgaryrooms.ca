@@ -58,8 +58,9 @@ export function parseContact(html) {
   return {phone: phone && phone[0], email: mails.find(m => /^[\w.]+@genesishaven\.com$/.test(m))};
 }
 
-const get = async path => {
-  const res = await fetch(BASE + path, {headers: {'User-Agent': 'CalgaryRooms-sync'}});
+const get = async (path, from) => {
+  // The days of a room are only given to the page of that room
+  const res = await fetch(BASE + path, {headers: {'User-Agent': 'CalgaryRooms-sync', ...(from ? {Referer: BASE + from} : {})}});
   if (!res.ok) throw new Error(`genesishaven.com answered ${res.status} for ${path}`);
   return res.text();
 };
@@ -163,8 +164,8 @@ async function seal(data) {
 async function calendar(list, was) {
   const file = 'ids.json', ids = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}, today = day(new Date()), queue = [...list];
   let bad = 0; const inner = [], st = STAMPEDE.filter(s => s[1] >= today && s[0] <= plus(365));
-  const load = async (id, a, b) => {
-    const j = JSON.parse(await get(`/user/space/availability/loadDates?id=${id}&start=${a}&end=${b}&for_single=1`));
+  const load = async (id, a, b, slug) => {
+    const j = JSON.parse(await get(`/user/space/availability/loadDates?id=${id}&start=${a}&end=${b}&for_single=1`, '/space/' + slug));
     if (!Array.isArray(j) || j.length < 28 || !j[0].start) throw new Error('No calendar for room ' + id);
     return j;
   };
@@ -176,9 +177,9 @@ async function calendar(list, was) {
         if (!m) throw new Error('No room number on /space/' + slug);
         ids[slug] = +m[1];
       }
-      let days = await load(ids[slug], today, plus(365)), free = firstFree(days);
+      let days = await load(ids[slug], today, plus(365), slug), free = firstFree(days);
       inner.push({slug, ...spans(days, st)});
-      if (!free) free = firstFree(days.concat(await load(ids[slug], plus(366), plus(800))));
+      if (!free) free = firstFree(days.concat(await load(ids[slug], plus(366), plus(800), slug)));
       // A room that is free today keeps the day it became free, so the file does not change every day.
       r[3] = free && free <= today && was[slug] && was[slug] <= today ? was[slug] : free;
     } catch (e) { bad++; console.log(e.message); r[3] = r[3] || was[slug] || ''; }
