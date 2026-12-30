@@ -166,6 +166,31 @@ html,body{overflow-x:clip}@media(max-width:1420px){html:is([lang=fr],[lang=es],[
 @media(max-width:620px){.hero .tx p{padding-inline-end:58px}}
 .hwa.b{gap:12px;min-height:58px;padding:7px 26px 7px 8px;font-size:17.5px;color:#fff;background:linear-gradient(165deg,#2ed368,#12904b);box-shadow:inset 0 0 0 1px #ffffff40,inset 1.5px 1.5px 1px #ffffff9e,inset -1px -1px 1px #ffffff40,0 10px 26px #128c4a59;transition:translate .3s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}[dir=rtl] .hwa.b{padding:7px 8px 7px 26px}.hwa.b:hover{translate:0 -3px;box-shadow:inset 0 0 0 1px #ffffff40,inset 1.5px 1.5px 1px #ffffff9e,0 16px 34px #128c4a73}.hwa i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#14a251;box-shadow:0 3px 10px #0b4d2a40}.hwa svg{width:29px;height:29px;display:block}.hwa i::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px #ffffffb3;animation:hwa 2.6s ease-out infinite}@keyframes hwa{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.42);opacity:0}}@media(prefers-reduced-motion:reduce){.hwa i::after{animation:none;opacity:0}}
 </style>
+<!--fold--><style>
+/* first screen: heading, choices and whole rows of rooms fit without scrolling, nothing cut in half (owner, Dec 30, 2026). fit() sets --ph (photo height) and --hx (spare height for the city photo) */
+.hero .w{min-height:0;padding-block:calc(20px + var(--hx,0px)*.55) calc(14px + var(--hx,0px)*.45)}.hero .tx{gap:6px;max-width:none}.hero h1{font-size:clamp(28px,2.7vw,36px)}.hero p{font-size:16.5px;max-width:62ch;text-wrap:pretty}
+#rooms{padding-top:2px!important}#rooms h2{font-size:22px!important}
+#rooms .flt{margin-block:6px 0;padding:8px 14px 9px;gap:4px 14px}#rooms .flt label{gap:3px;font-size:14px}#rooms .flt select{min-height:42px}#rooms .flt input[type=range]{height:42px}
+#gr{margin-top:12px;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#gr .card{padding:7px}#gr .ph{height:var(--ph,170px);flex:none}#gr .ph>img,#gr .ph>svg{height:100%;aspect-ratio:auto}#gr .card>.cb{padding:8px 7px 5px;gap:3px;flex:1}
+#gr .card h3{font-size:16.5px}#gr .card .pr{font-size:21px;line-height:1.2}#gr .card .pr small{font-size:14px}#gr .card p.il{font-size:14.5px;line-height:1.3;gap:7px}#gr .card .il svg.ik{width:18px;height:18px;margin:0}#gr .card .il.pn{display:none}
+#gr .card .ac{padding-top:6px;gap:7px;flex-wrap:nowrap}#gr .card .ac .b{min-height:40px;padding:4px 8px;font-size:14.5px;line-height:1.15}
+#gr .card>.av{inset-block-start:13px;inset-inline-end:13px;max-width:calc(100% - 26px)}#gr .av span{font-size:13.5px;padding:5px 10px 5px 7px;gap:6px}html[lang=en] #gr .av span{white-space:nowrap}
+@media(min-width:621px) and (max-width:1439px){#rooms>.w{padding-inline-end:100px}}
+@media(max-width:1080px){#gr{grid-template-columns:repeat(3,minmax(0,1fr))}#rooms .flt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hero picture{height:calc(130px + var(--hx,0px))}.hero .w{padding-block:0 4px}.hero h1{font-size:24px}.hero p{font-size:15px;line-height:1.35}#gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+.w{padding-inline:14px}.hero .tx{gap:3px}.hero h1{font-size:min(24px,5.15vw);white-space:nowrap}html:not([lang=en]) .hero h1{white-space:normal;font-size:20px}.hero .tx p{padding-inline-end:0;font-size:14px;line-height:1.3}
+#rooms h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+#rooms .flt{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;padding:8px 10px 4px;margin-top:4px;border-radius:22px}#rooms .flt label:has(select)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#rooms .flt label:has(#fs){display:none}#rooms .flt select{padding-inline:12px 30px;background-position:right 9px center!important}[dir=rtl] #rooms .flt select{background-position:left 9px center!important}
+#rooms .flt label:has(#fb){font-size:13px;gap:0;align-self:center}#rooms .flt input[type=range]{height:26px}#rooms .flt .ck{font-size:13px;gap:8px!important;min-height:44px;grid-column:auto;align-self:center;line-height:1.2}
+#gr{gap:10px;margin-top:8px}#gr .card{padding:5px;border-radius:22px}#gr .card .ph{border-radius:17px}#gr .card>.cb{padding:6px 6px 4px;gap:1px;cursor:pointer}#gr .card h3{font-size:15px;line-height:1.2}#gr .card .pr{font-size:18px}#gr .card .pr small{font-size:13px}#gr .card p.il{font-size:13px;gap:4px}#gr .card .il svg.ik{width:16px;height:16px}#gr .card .il.bd,#gr .card .ac{display:none}
+#gr .card>.av{inset-block-start:10px;inset-inline-end:10px;max-width:calc(100% - 20px)}#gr .av span{font-size:min(11.5px,2.8vw);padding:4px 7px;border-radius:11px}#gr .card .av svg.ik{display:none}#gr .ph i{display:none}
+/* the two floating buttons sit side by side on the city photo, not on the rooms */
+.qtop body>.qw{inset-block-start:76px;inset-inline-end:12px;width:46px;height:46px}.qtop body>.qt{inset-block-start:76px;inset-inline-end:66px;translate:none;flex-direction:row;gap:7px;max-width:none;min-height:46px;padding:4px 14px 4px 10px;border-radius:99px;font-size:14px}.qtop body>.qt small{display:none}.qtop body:has(.top.open)>:is(.qw,.qt){display:none}
+}
+@media(max-width:1439px){html:is([lang=ru],[lang=uk]) .top:not(.open) nav{display:none}html:is([lang=ru],[lang=uk]) .mnu{display:inline-flex}html:is([lang=ru],[lang=uk]) .top{flex-wrap:wrap}html:is([lang=ru],[lang=uk]) .top.open{border-radius:24px}html:is([lang=ru],[lang=uk]) .top.open nav{display:flex;flex-direction:column;order:9;width:100%;gap:0;font-size:17px;padding:6px 4px 10px}}
+</style>
 <script src="rooms.js?v=1688780113"></script><script src="site.js?v=2778125876"></script><script src="cfg.js?v=4229579774"></script><script src="lang.js?v=2596201111"></script>
 <script>
 {
@@ -192,7 +217,7 @@ const title=r=>NAME[r.k]+(r.bal?' With Balcony':'');
 const when=r=>{const d=r.dates.find(Boolean);return !d?'':d<=TODAY()?t('Available now'):t('Available by')+' '+date(d)};
 /* availability badges: now or a date; never "waitlist", people think there is no room and leave (owner, Dec 29, 2026) */
 const avail=(r,all)=>{const ds=r.dates.filter(Boolean),d=ds[0],day=TODAY(),b=(c,k,x)=>`<span class="${c}">${ik(k)}${x}</span>`;
-return `<div class="av">${!d?'':d<=day?b('now','ok',t('Available now'))+b('ft','star',t('Featured')):b('on','date',t('Available by')+' '+date(d))}</div>`};
+return `<div class="av">${!d?'':d<=day?b('now','ok',t('Available now'))+b('ft','star',t('Featured')):b('on','date',t('Available by')+' '+date(d,!all&&innerWidth<1400))}</div>`};
 const PAL=[['#fff0e3','#8fdce8','#ff9d57'],['#e4f6f9','#f7b9d6','#b8126f'],['#efe9fd','#ffc79f','#3bbdd3'],['#fdebf4','#a9c3df','#ff9d57'],['#fff6dd','#b7a4ea','#0f6c7d']];
 /* one drawing per room, built from its own features */
 const pic=r=>{const [w,b,a]=PAL[r.i%5],bw={C:104,S:140,G:158,M:158,T:158}[r.k],x=22,W=r.low?[196,34,84,30]:[196,36,84,78];
@@ -204,11 +229,15 @@ return `<svg viewBox="0 26 400 178" preserveAspectRatio="xMidYMid slice" aria-hi
 (r.k=='M'?`<path d="M318 38h64v142h-64z" fill="#fff"/><path d="M325 45h50v135h-50z" fill="#c9eff5"/><path d="M334 118h32q0 20-10 22v40h-12v-40q-10-2-10-22z" fill="#fff"/><circle cx="350" cy="80" r="17" fill="#fff"/><circle cx="350" cy="80" r="13" fill="#8fdce8"/>`:
 `<rect x="302" y="132" width="86" height="8" rx="3" fill="#a8663c"/><path d="M308 140h6v52h-6zM376 140h6v52h-6z" fill="#8c5230"/><rect x="318" y="84" width="58" height="36" rx="4" fill="#16224a"/><path d="M342 120h10v12h-10z" fill="#16224a"/><path d="M322 88h50v28h-50z" fill="#3bbdd3"/><rect x="322" y="152" width="36" height="7" rx="3" fill="${a}"/><path d="M327 159h5v35h-5zM348 159h5v35h-5z" fill="#16224a"/>`)+
 (r.k!='G'&&r.k!='M'&&!r.bal?`<g><path d="M292 60h4v134h-4z" fill="#b9794c"/></g>`:'')+(r.k=='G'?`<path d="M160 196h16l-3 16h-10zM168 196c-14-6-16-22-12-32 8 6 12 16 12 32zm0 0c0-18 6-28 16-32 4 14-4 26-16 32z" fill="#3f9b74"/>`:'')+`</svg>`};
-const date=d=>d?new Date(d+'T12:00').toLocaleDateString({en:'en-CA',fr:'fr-CA',es:'es',zh:'zh-CN',ar:'ar-u-nu-latn',ru:'ru',uk:'uk'}[L],{year:'numeric',month:'long',day:'numeric'}):'';
+const date=(d,sh)=>d?new Date(d+'T12:00').toLocaleDateString({en:'en-CA',fr:'fr-CA',es:'es',zh:'zh-CN',ar:'ar-u-nu-latn',ru:'ru',uk:'uk'}[L],{year:'numeric',month:sh?'short':'long',day:'numeric'}):'';
 const list=()=>{const a=$('fa').value,k=$('ft').value,b=+$('fb').value,q={C:0,S:1,G:2,M:3,T:4};return G.filter(r=>(!a||r.area==a)&&(!k||(k=='B'?r.bal:r.k==k))&&r.price<=b).sort((x,y)=>{const m=$('fs').value;return m=='f'?y.top-x.top||x.i-y.i:m=='p'?x.price-y.price:q[y.k]-q[x.k]||x.price-y.price})};
 const draw=()=>{const l=list();$('bv').textContent='$'+$('fb').value;$('wn').hidden=!$('fw').checked;
-$('gr').innerHTML=l.slice(0,shown).map(r=>`<article class="card"><button class="ph" data-o="${r.i}" data-p="${H(r.all.map(src).join('|'))}" aria-label="${H(t('See this room')+': '+title(r)+', $'+r.price+', '+when(r))}">${r.all[0]?img(r,r.all[0],''):pic(r)}${r.all.length>1?`<i>${t('{n} photos').replace('{n}',r.all.length)}</i>`:''}</button>${avail(r)}<div class="cb"><h3>${H(title(r))}</h3><p class="pr"><small>${t('from {p}').replace('{p}',`</small><bdi dir="ltr">$${r.price}</bdi><small>`)} ${t('a week')}</small></p><p class="il">${ik('bed')}<span>${t(DESC[r.k])}</span></p><p class="il">${ik('pin')}<span>${t(r.area)}, Calgary</span></p><p class="il">${ik('one')}<span>${t(/[CS]/.test(r.k)?'For one person, smart bookshelf division':'For one person')}</span></p><div class="ac"><button class="b p" data-r="${r.i}">${t('Book a tour')}</button><button class="b" data-o="${r.i}">${t('See this room')}</button></div></div></article>`).join('')||`<div class="no"><h3>${t('No room matches yet')}</h3><p>${t('Raise the budget or choose another room. You can also message us and we will look for you.')}</p></div>`;
+$('gr').innerHTML=l.slice(0,shown).map(r=>`<article class="card"><button class="ph" data-o="${r.i}" data-p="${H(r.all.map(src).join('|'))}" aria-label="${H(t('See this room')+': '+title(r)+', $'+r.price+', '+when(r))}">${r.all[0]?img(r,r.all[0],''):pic(r)}${r.all.length>1?`<i>${t('{n} photos').replace('{n}',r.all.length)}</i>`:''}</button>${avail(r)}<div class="cb"><h3>${H(title(r))}</h3><p class="pr"><small>${t('from {p}').replace('{p}',`</small><bdi dir="ltr">$${r.price}</bdi><small>`)} ${t('a week')}</small></p><p class="il bd">${ik('bed')}<span>${t(DESC[r.k])}</span></p><p class="il">${ik('pin')}<span>${t(r.area)}, Calgary</span></p><p class="il pn">${ik('one')}<span>${t(/[CS]/.test(r.k)?'For one person, smart bookshelf division':'For one person')}</span></p><div class="ac"><button class="b p" data-r="${r.i}">${t('Book a tour')}</button><button class="b" data-o="${r.i}">${t('See this room')}</button></div></div></article>`).join('')||`<div class="no"><h3>${t('No room matches yet')}</h3><p>${t('Raise the budget or choose another room. You can also message us and we will look for you.')}</p></div>`;
 $('mo').hidden=l.length<=shown};
+/* as many whole rows as fit; what is left over goes to the city photo. Not on filtering, so the page does not jump */
+const fit=()=>{const e=document.documentElement.style,c=[...$('gr').querySelectorAll('.card')],put=(p,x)=>{e.setProperty('--ph',p+'px');e.setProperty('--hx',x+'px')};document.documentElement.classList.toggle('qtop',$('ann').hidden);put(100,0);if(!c.length)return put(170,0);
+const m=new Map();c.forEach(x=>m.set(x.offsetTop,Math.max(m.get(x.offsetTop)||0,x.offsetHeight-100)));const h=[...m.values()],s=innerWidth<=620,gap=s?10:14,av=innerHeight-($('gr').getBoundingClientRect().top+scrollY)-(s?8:10),min=s?78:112,cap=Math.min(c[0].offsetWidth*(s?.9:.68),260),sum=n=>h.slice(0,n).reduce((a,b)=>a+b,0)+gap*(n-1);
+for(let n=Math.min(3,h.length);n;n--){const p=Math.floor((av-sum(n))/n);if(p>=(n>1?min:s?48:76)){const q=Math.floor(Math.min(p,cap));return put(q,Math.max(0,Math.min(420,Math.floor(av-sum(n)-q*n))))}}put(s?110:150,0)};
 const I={'Bed and linens':'M3 18V7M3 14h18v4M21 14c0-4-3-5-8-5v5','Desk, chair and lamp':'M3 11h18M5 11v8M19 11v8M8 11V5h4','TV in your room':'M3 5h18v11H3zM9 20h6','Fast Wi-Fi':'M3 9c5-5 13-5 18 0M6 13c3-3 9-3 12 0M9.500 16.500c1.500-1.500 3.500-1.500 5 0M12 20h.01','Utilities':'M13 3L5 14h6l-1 7 8-11h-6z','Closet or wardrobe':'M5 3h14v18H5zM12 3v18M10 11v2M14 11v2','Laundry on site':'M5 3h14v18H5zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 6h.01','Shared kitchen':'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-3 2-3 8 0 10v8'};
 /* questions, the included list, phone and email come from genesishaven.com through site.js */
 const ft=t;
@@ -250,13 +279,13 @@ const send=()=>{const q=encodeURIComponent(msg());$('sw').href='https://wa.me/'+
 const F=['fa','ft','fs','fb','fw','ln','ld','lr','lw','lm','lh','lo','lp','lk2','lt'],save=()=>{try{sessionStorage.cr2=JSON.stringify(F.map(i=>$(i).type=='checkbox'?$(i).checked:$(i).value))}catch{}};
 const EL=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent,e.dataset.t]);
 window.VD={t:s=>t(s),title:r=>title(r),H:s=>H(s),BASE,rooms:()=>R};
-const lang=l=>{L=l in IX?l:'en';$('lang').value=L;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';EL.forEach(([e,s,k])=>{const o=k&&CFG.text?.[k];if(e.isConnected)e.textContent=o&&(o[L]||o.en)||t(s)});[...$('fa').options].forEach(o=>o.textContent=t(o.value||'All areas'));inc();faq();opts();con();draw();send();try{localStorage.crl=L}catch{};window.vids?.()};
+const lang=l=>{L=l in IX?l:'en';$('lang').value=L;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';EL.forEach(([e,s,k])=>{const o=k&&CFG.text?.[k];if(e.isConnected)e.textContent=o&&(o[L]||o.en)||t(s)});[...$('fa').options].forEach(o=>o.textContent=t(o.value||'All areas'));inc();faq();opts();con();draw();fit();send();try{localStorage.crl=L}catch{};window.vids?.()};
 const go=i=>$(i).scrollIntoView(),wom=v=>{$('fw').checked=$('lw').checked=v};
 $('lang').onchange=e=>lang(e.target.value);
 ['fa','ft','fs','fb'].forEach(i=>$(i).addEventListener('input',()=>{shown=N;draw();save()}));
 $('fw').onchange=e=>{wom(e.target.checked);draw();send()};$('lw').onchange=e=>{wom(e.target.checked);draw();send()};
-$('mo').onclick=()=>{shown+=N;draw()};
-$('gr').onclick=e=>{const b=e.target.closest('[data-r]'),o=e.target.closest('[data-o]');if(b)tour(b.dataset.r);else if(o)sheet(o.dataset.o)};
+$('mo').onclick=()=>{shown+=N;draw()};let fw=innerWidth,fh=innerHeight;addEventListener('resize',()=>{if(innerWidth!=fw||innerWidth>860&&innerHeight!=fh){fw=innerWidth;fh=innerHeight;fit()}});document.fonts?.ready.then(()=>scrollY||fit());document.addEventListener('cfg',()=>scrollY||fit());
+$('gr').onclick=e=>{const b=e.target.closest('[data-r]'),o=e.target.closest('[data-o]');if(b)tour(b.dataset.r);else if(o)sheet(o.dataset.o);else if(innerWidth<=620&&e.target.closest('.cb'))e.target.closest('.card').querySelector('.ph').click()};
 const tour=i=>{$('lr').value=i;send();go('tour')};
 /* one room type up close */
 const sh=$('sh'),sheet=i=>{const r=G.find(x=>x.i==i);if(!r)return;hit('room '+NAME[r.k]+', '+r.area+', $'+r.price);
