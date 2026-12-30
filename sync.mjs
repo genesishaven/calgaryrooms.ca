@@ -277,7 +277,7 @@ export function plain() {
   const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date());
   return list.map(([k, area, price, date]) => ({k, area, price, date})).map(g => ({...g,
     name: ({C: 'Compact Haven', S: 'Smart Haven', G: 'Grande Haven', M: 'Master Bedroom With A Private Washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' With Balcony' : ''),
-    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double or full-size bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a full-size bed'})[g.k[0]],
+    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a full-size bed'})[g.k[0]],
     when: !g.date ? 'Waitlist open' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
 }
 const free = r => r.when + '.';

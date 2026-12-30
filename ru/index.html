@@ -167,7 +167,7 @@ html,body{overflow-x:clip}@media(max-width:1420px){html:is([lang=fr],[lang=es],[
 const $=i=>document.getElementById(i),H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let L='en',N=9,shown=N;const IX={fr:0,es:1,zh:2,ar:3,ru:4,uk:5},t=s=>L=='en'?s:(DICT[s]?.[IX[L]]??s);
 const NAME={C:'Compact Haven',S:'Smart Haven',G:'Grande Haven',M:'Master Bedroom With A Private Washroom',T:'Studio'};
-const DESC={C:'Private: twin bed, desk, smart TV',S:'Private: double bed, desk, TV',G:'Private: double or full-size bed, desk, TV',M:'Private toilet, desk, wardrobe, TV',T:'Full-size bed, TV, desk'};
+const DESC={C:'Private: twin bed, desk, smart TV',S:'Private: double bed, desk, TV',G:'Private: double bed, desk, TV',M:'Private toilet, desk, wardrobe, TV',T:'Full-size bed, TV, desk'};
 /* rooms.js holds room types: our team arranges the room. Nothing here says how many rooms there are. */
 const TODAY=()=>new Date().toLocaleDateString('en-CA');let R=[],G=[];const build=()=>{R=ROOMS.map(([k,area,price,date,slug,photo,extra,top],i)=>({i,photo,extra:extra||[],top:top||0,k:k[0],bal:k.includes('b'),low:k.includes('u'),area,price,date,url:slug}));for(const k in turn)delete turn[k];pools();G=groups();const c={};[...G].sort((x,y)=>y.ex-x.ex||y.own-x.own||x.low-y.low||x.price-y.price).forEach(g=>g.seq=c[g.k]=(c[g.k]??-1)+1)};
 /* a room without its own photo borrows one of the same type, and the card says so */
