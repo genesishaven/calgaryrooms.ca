@@ -5,7 +5,7 @@
 Calgary Rooms belongs to Genesis Haven Inc. (https://www.genesishaven.com/). Every room is private and for one person. Prices are in Canadian dollars, per week. This file is renewed from the live room list.
 
 - Website: https://calgaryrooms.ca/
-- Phone and WhatsApp: +1 (587) 200-0601
+- WhatsApp (messages only, not a phone line): +1 (587) 200-0601
 - Email: booking@genesishaven.com
 
 ## Rooms and prices
