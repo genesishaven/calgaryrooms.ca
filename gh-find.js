@@ -65,3 +65,12 @@ function clean(){[].forEach.call(D.querySelectorAll('a[href*="/space/"]'),functi
 [].forEach.call(D.querySelectorAll('li'),function(l){if(!l.querySelector('ul')&&/^\s*basement/i.test(l.textContent)&&l.querySelector('a[href*="/space"]'))l.style.display='none'})}
 clean();new MutationObserver(function(){clearTimeout(clean.t);clean.t=setTimeout(clean,60)}).observe(D.body,{childList:true,subtree:true});
 })();
+
+/* The company number is a WhatsApp line only (owner, Dec 29, 2026): wherever the live site shows it as a phone number, it says WhatsApp and opens WhatsApp */
+(function(){
+function go(){[].forEach.call(document.querySelectorAll('a[href^="tel:"]'),function(a){
+if(a.getAttribute('href').replace(/\D/g,'').slice(-10)!=='5872000601')return;
+a.href='https://wa.me/15872000601';a.target='_blank';a.rel='noopener';
+var li=a.closest('li'),s=li&&li.querySelector('small'),i=li&&li.querySelector('i.fa-phone');if(s&&/^\s*phone\s*$/i.test(s.textContent))s.textContent='WhatsApp';
+if(i){i.className='fa fa-whatsapp';i.style.color='#12904b'}})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
