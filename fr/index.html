@@ -30,7 +30,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 .top nav{gap:18px}.mnu{display:none;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:99px;background:none;color:var(--ink);flex:none}@media(max-width:1180px){.top{flex-wrap:wrap}.top nav{display:none}.mnu{display:inline-flex}.top.open nav{display:flex;flex-direction:column;order:9;width:100%;gap:0;padding:6px 4px 10px;border-top:1px solid var(--line)}.top.open nav a{padding:12px 6px;font-size:17px}.top.open{border-radius:24px}}.top.open nav a{white-space:normal}@media(max-width:480px){.top select{max-width:84px!important;font-size:15px}.mnu{width:40px}.top .br img{width:min(146px,37vw)!important}.top{gap:2px!important}}.top .b svg{display:none}@media(max-width:480px){.top .b svg{display:block}.top .b span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .b{width:48px;padding:0!important}.top{padding-inline-start:16px;gap:4px}.top .br img{height:auto;width:min(168px,43vw)}.top .b{padding:6px 14px}.top select{width:auto;max-width:118px}}
 </style>
 <p id="ann" hidden></p>
-<header class="top"><a class="br" href="#top"><img src="../calgary-rooms.svg?v=2" alt="Calgary Rooms"></a><nav aria-label="Main" onclick="if(event.target.tagName=='A')this.parentNode.classList.remove('open')"><a href="#rooms" data-t>Rooms</a><a href="#about" data-t>About us</a><a href="#home" data-t>Living here</a><a href="#areas" data-t>Areas</a><a href="#how" data-t>How it works</a><a href="#faq" data-t>Questions</a><a href="/near/">Schools</a><a href="/blog/">Blog</a></nav>
+<header class="top"><a class="br" href="#top"><img src="../calgary-rooms.svg?v=2" alt="Calgary Rooms"></a><nav aria-label="Main" onclick="if(event.target.tagName=='A')this.parentNode.classList.remove('open')"><a href="#rooms" data-t>Rooms</a><a href="#about" data-t>About us</a><a href="#home" data-t>Living here</a><a href="#areas" data-t>Areas</a><a href="#how" data-t>How it works</a><a href="#faq" data-t>Questions</a><a href="/near/" data-t>Schools</a><a href="/blog/" data-t>Blog</a></nav>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="zh">中文</option><option value="ar">العربية</option><option value="ru">Русский</option><option value="uk">Українська</option></select><a class="b" id="jn" hidden data-t>Sign in</a><a class="b p" href="#tour"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span data-t>Book a tour</span></a><button class="mnu" type="button" aria-label="Menu" aria-expanded="false" onclick="var h=this.closest('.top'),o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <main id="top">
 <style>
@@ -175,7 +175,8 @@ html,body{overflow-x:clip}@media(max-width:1420px){html:is([lang=fr],[lang=es],[
 #gr .card h3{font-size:16.5px}#gr .card .pr{font-size:21px;line-height:1.2}#gr .card .pr small{font-size:14px}#gr .card p.il{font-size:14.5px;line-height:1.3;gap:7px}#gr .card .il svg.ik{width:18px;height:18px;margin:0}#gr .card .il.pn{display:none}
 #gr .card .ac{padding-top:6px;gap:7px;flex-wrap:nowrap}#gr .card .ac .b{min-height:40px;padding:4px 8px;font-size:14.5px;line-height:1.15}
 #gr .card>.av{inset-block-start:13px;inset-inline-end:13px;max-width:calc(100% - 26px)}#gr .av span{font-size:13.5px;padding:5px 10px 5px 7px;gap:6px}html[lang=en] #gr .av span{white-space:nowrap}
-@media(min-width:621px) and (max-width:1439px){#rooms>.w{padding-inline-end:100px}}
+html:is([lang^=fr],[lang^=ru],[lang^=uk],[lang^=es]) .top nav{gap:14px}html:is([lang^=fr],[lang^=ru],[lang^=uk],[lang^=es]) .top nav a{font-size:14.5px}html:is([lang^=fr],[lang^=ru],[lang^=uk],[lang^=es]) .top>.b,html:is([lang^=fr],[lang^=ru],[lang^=uk],[lang^=es]) .top .b{font-size:15px;padding-inline:16px;flex:none}.top select{max-width:124px}html[lang^=fr] .top nav{gap:12px}html[lang^=fr] .top nav a{font-size:13.2px}html[lang^=ru] .top nav a{font-size:13.8px}
+@media(min-width:621px) and (max-width:1439px){:is(#rooms,#vids)>.w{padding-inline-end:100px}}
 @media(max-width:1080px){#gr{grid-template-columns:repeat(3,minmax(0,1fr))}#rooms .flt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.hero picture{height:calc(130px + var(--hx,0px))}.hero .w{padding-block:0 4px}.hero h1{font-size:24px}.hero p{font-size:15px;line-height:1.35}#gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
@@ -190,7 +191,7 @@ html,body{overflow-x:clip}@media(max-width:1420px){html:is([lang=fr],[lang=es],[
 }
 @media(max-width:1439px){html:is([lang=ru],[lang=uk]) .top:not(.open) nav{display:none}html:is([lang=ru],[lang=uk]) .mnu{display:inline-flex}html:is([lang=ru],[lang=uk]) .top{flex-wrap:wrap}html:is([lang=ru],[lang=uk]) .top.open{border-radius:24px}html:is([lang=ru],[lang=uk]) .top.open nav{display:flex;flex-direction:column;order:9;width:100%;gap:0;font-size:17px;padding:6px 4px 10px}}
 </style>
-<script src="../rooms.js?v=1688780113"></script><script src="../site.js?v=2778125876"></script><script src="../cfg.js?v=4229579774"></script><script src="../lang.js?v=2596201111"></script>
+<script src="../rooms.js?v=439839744"></script><script src="../site.js?v=2778125876"></script><script src="../cfg.js?v=4229579774"></script><script src="../lang.js?v=3207696361"></script>
 <script>
 {
 const $=i=>document.getElementById(i),H=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -277,7 +278,7 @@ const msg=()=>{const r=R[$('lr').value===''?-1:$('lr').value],n=$('ln').value.tr
 const send=()=>{const q=encodeURIComponent(msg());$('sw').href='https://wa.me/'+TEL+'?text='+q;$('se').href='mailto:'+SITE.email+'?subject='+encodeURIComponent('Room tour, Calgary Rooms')+'&body='+q;save()};
 const F=['fa','ft','fs','fb','fw','ln','ld','lr','lw','lm','lh','lo','lp','lk2','lt'],save=()=>{try{sessionStorage.cr2=JSON.stringify(F.map(i=>$(i).type=='checkbox'?$(i).checked:$(i).value))}catch{}};
 const EL=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent,e.dataset.t]);
-window.VD={t:s=>t(s),title:r=>title(r),H:s=>H(s),BASE,rooms:()=>R};
+window.VD={t:s=>t(s),title:r=>title(r),H:s=>H(s),BASE,rooms:()=>R,sheet:i=>sheet(i)};
 const lang=l=>{L=l in IX?l:'en';$('lang').value=L;document.documentElement.lang=L;document.documentElement.dir=L=='ar'?'rtl':'ltr';EL.forEach(([e,s,k])=>{const o=k&&CFG.text?.[k];if(e.isConnected)e.textContent=o&&(o[L]||o.en)||t(s)});[...$('fa').options].forEach(o=>o.textContent=t(o.value||'All areas'));inc();faq();opts();con();draw();fit();send();try{localStorage.crl=L}catch{};window.vids?.()};
 const go=i=>$(i).scrollIntoView(),wom=v=>{$('fw').checked=$('lw').checked=v};
 $('lang').onchange=e=>lang(e.target.value);
@@ -305,4 +306,4 @@ document.addEventListener('cfg',()=>{const v=R[$('lr').value]?.url;build();range
 let l0='en',sv;try{const own=document.documentElement.lang;l0=own!='en'?own:localStorage.crl||navigator.language.slice(0,2);sv=JSON.parse(sessionStorage.cr2||'null')}catch{}
 opts();if(sv)F.forEach((i,k)=>{if($(i).type=='checkbox')$(i).checked=sv[k];else $(i).value=sv[k]});lang(l0);
 }
-</script><script src="../video.js?v=3998849320"></script><script src="../slider.js?v=3441738939"></script><script src="../quote.js?v=816602451"></script><script src="../chat.js?v=2540489634"></script><script>startCfg()</script></body></html>
+</script><script src="../video.js?v=4282148171"></script><script src="../slider.js?v=3441738939"></script><script src="../quote.js?v=816602451"></script><script src="../chat.js?v=2540489634"></script><script>startCfg()</script></body></html>
