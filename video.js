@@ -1,7 +1,7 @@
 /* Room films, as on genesishaven.com (owner, Dec 30, 2026): in the cards a film plays by itself in place of the photo, two at a time on a computer and one on a phone, turn by turn.
-   Below, "Take a quick look": one frame after the other opens wide and plays. Five types have a film of their own; the others keep their photos. No film is fetched before its card is on the screen. */
+   Below, "Take a quick look": one frame after the other opens wide and plays. Six types have a film of their own (CH = Chinook area); the others keep their photos. No film is fetched before its card is on the screen. */
 (function(){
-const {t,title,H,BASE,rooms}=VD,P=BASE+'video/tours/',FILM={C:'compact',Cb:'compactwb',S:'smart',Sb:'balcony',G:'grande'},film=r=>r&&r.area=='Downtown'?FILM[r.k+(r.bal?'b':'')]:'';
+const {t,title,H,BASE,rooms}=VD,P=BASE+'video/tours/',FILM={C:'compact',Cb:'compactwb',S:'smart',Sb:'balcony',G:'grande'},CH={G:'grandech'},film=r=>r&&(r.area=='Downtown'?FILM:CH)[r.k+(r.bal?'b':'')]||'';
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection||{}).saveData,WIDE=matchMedia('(min-width:861px)'),TURN=10600;
 const css=document.createElement('style');css.textContent='.card .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}.card .ph.fl video{opacity:1}'+
 '.vid{padding-block:34px}.vid .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.vid h2{margin:0}.vid .mu{width:44px;height:44px;min-height:0;padding:0;flex:none;border-radius:50%;display:grid;place-items:center}.mu[aria-pressed=true]{color:#fff!important;background:linear-gradient(165deg,#d8288ff2,#b80f70eb)!important}.mu[aria-pressed=true] .no{display:none}'+
