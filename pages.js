@@ -8,7 +8,7 @@ document.querySelectorAll('.rw').forEach(w=>{if(typeof ROOMS==='undefined')retur
   const key=k[0]+(k.includes('b')?'b':'')+(k.includes('u')?'u':'')+'|'+a;(g[key]=g[key]||{k,a,min:p,ph:(ph||[])[0]}).min=Math.min(g[key].min,p)});
  const list=Object.values(g).sort((x,y)=>x.min-y.min);if(!list.length)return w.remove();
  w.querySelector('.rwg').innerHTML=list.map(r=>{const t=r.k[0];
-  return `<a class="rt" href="${up}#rooms"><img src="${/^https/.test(r.ph)?r.ph:up+(r.ph||'gallery/g-d1.webp')}" alt="" loading="lazy" width="720" height="480"><div><b>${NAME[t]||'Room'}${r.k.includes('b')?' With Balcony':''}</b><span>${r.a} · ${BED[t]||''}</span><em>from $${r.min} a week</em></div></a>`}).join('')});
+  return `<a class="rt" href="${up}#rooms"><img src="${/^https/.test(r.ph)?r.ph:up+(r.ph||'gallery/g-d5.webp')}" alt="" loading="lazy" width="720" height="480"><div><b>${NAME[t]||'Room'}${r.k.includes('b')?' With Balcony':''}</b><span>${r.a} · ${BED[t]||''}</span><em>from $${r.min} a week</em></div></a>`}).join('')});
 })();
 /* visit count, the same as cfg.js on the home page */
 (()=>{const hit=k=>{let id,r='';try{id=sessionStorage.crv||=crypto.randomUUID()}catch{return}

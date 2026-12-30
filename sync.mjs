@@ -195,11 +195,11 @@ async function calendar(list, was) {
 }
 
 // Visitors choose a room TYPE, our team arranges the room (owner, Dec 28, 2026). Nothing on the site says how many rooms there are.
-// Smallest to largest: name, line of the page, and photos that were looked through one by one: a bed and a window, each photo with one type only.
+// Smallest to largest: name, line of the page, and photos that were looked through one by one: a bed and a window with daylight, each photo with one type only (owner, Dec 30, 2026: nothing that looks like a room without a window; the Grande with balcony is Prestige 604).
 const TYPES = {
-  'compact-haven': ['C', ['c-d4', 'c-d2', 'c-d1', 'c-d3']], 'compact-haven-with-balcony': ['Cb', ['cb-d1']],
-  'smart-haven': ['S', ['s-d3', 's-d2', 's-d1']], 'smart-haven-with-balcony': ['Sb', ['sb-d5', 'sb-d2', 'sb-d1', 'sb-d3', 'sb-d4']],
-  'grande-haven': ['G', ['g-d4', 'g-d10', 'g-d5', 'g-d3', 'g-d8', 'g-d2', 'g-d1']], 'grande-haven-with-balcony': ['Gb', ['g-d9', 'g-d7']],
+  'compact-haven': ['C', ['c-d4', 'c-d5', 'c-d3', 'c-d2']], 'compact-haven-with-balcony': ['Cb', ['cb-d1']],
+  'smart-haven': ['S', ['s-d3', 's-d2']], 'smart-haven-with-balcony': ['Sb', ['sb-d5', 'sb-d2', 'sb-d1', 'sb-d3']],
+  'grande-haven': ['G', ['g-d9', 'g-d10', 'g-d5', 'g-d8']], 'grande-haven-with-balcony': ['Gb', ['gb-d1', 'gb-d2']],
   'master-bedroom-private-washroom': ['M', ['m-d1', 'm-d3']], 'studio': ['T', []],
   'smart-haven-chinook': ['S', ['s-c1', 's-c2', 's-c3'], 'Chinook area'], 'grande-haven-chinook': ['G', ['g-c4', 'g-c5', 'g-c6', 'g-c7', 'g-c8'], 'Chinook area'],
 };
