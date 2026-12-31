@@ -67,6 +67,13 @@ const get = async (path, from) => {
 const readSite = () => { try { return JSON.parse(readFileSync('site.js', 'utf8').match(/const SITE=([\s\S]*);\s*$/)[1]); } catch { return {faq: []}; } };
 
 const own = s => s.replace(/semi-private space separated by a bookshelf or partition/gi, 'private room with a smart bookshelf division').replace(/semi-private/gi, 'private').replace(/Select units offer ensuite master bedrooms with private bathrooms[^.]*\./gi, 'Master bedrooms have a private toilet; the shower is shared.').replace(/10 business days/gi, '10 days').replace(/Guarantor/g, 'Co-signer').replace(/guarantor/g, 'co-signer');
+// Answers the owner decided here (Dec 31, 2026): these stand on this site whatever genesishaven.com says. A changed sentence needs its translations in lang.js.
+const OURS = [
+  [/^How do I reserve a room/i, 'How do I reserve a room?', [['p', 'Four simple steps:'], ['li', 'Pick a room and tell us your dates'], ['li', 'Take a tour if you like, in person or by video'], ['li', 'Send your documents and sign the lease'], ['li', 'Pay the deposit and the one-time service fee'], ['p', 'Want to secure the room first? You may pay the deposit right away. This is optional. Rooms go first come, first served, and the service fee is not refundable.']]],
+  [/^Do you require verification/i, 'Do you require verification?', [['p', 'Yes. Before you sign the lease, we ask for:'], ['li', 'Government-issued photo ID'], ['li', 'Proof of enrollment or employment'], ['li', 'Canadian address (if available)'], ['li', 'Co-signer information (if applicable)'], ['p', 'This helps ensure a safe and trustworthy co-living environment.']]],
+  [/^Can I extend my stay/i, 'Can I extend my stay?', [['p', 'Yes. Please tell us at least two months before your end date. An extension is for at least 3 months and depends on availability.']]],
+  [/^Do I have my own (bath|wash)room/i, 'Do I have my own washroom?', [['p', 'Unless otherwise noted in the listing, washrooms are shared with 1–2 other roommates. Master bedrooms have a private toilet; the shower is shared.']]],
+];
 async function site() {
   const old = readSite(), problems = [];
   const next = {phone: old.phone, email: old.email, faq: old.faq};
@@ -81,6 +88,7 @@ async function site() {
     // On this site every room is described as private, with a smart bookshelf division where there is one.
     next.faq = faq.map(([q, l]) => [own(q), l.map(([k, s]) => [k, own(s)])]);
   } catch (e) { problems.push(e.message); }
+  next.faq = next.faq.map(([q, l]) => { const x = OURS.find(([re]) => re.test(q)); return x ? [x[1], x[2]] : [q, l]; });
   console.log(`${next.faq.length} questions, ${next.phone}, ${next.email}`);
   writeFileSync('site.js', '// Written by sync.mjs from genesishaven.com (questions and contact pages). Change them there, not here.\nconst SITE=' + JSON.stringify(next, null, 1) + ';\n');
   return problems;

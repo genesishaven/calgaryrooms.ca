@@ -59,23 +59,27 @@ const SITE={
    [
     [
      "p",
-     "You can book online in three easy steps:"
+     "Four simple steps:"
     ],
     [
      "li",
-     "Select your preferred location and room type"
+     "Pick a room and tell us your dates"
     ],
     [
      "li",
-     "Choose your desired start and end dates"
+     "Take a tour if you like, in person or by video"
     ],
     [
      "li",
-     "Complete your profile and make the required deposit"
+     "Send your documents and sign the lease"
+    ],
+    [
+     "li",
+     "Pay the deposit and the one-time service fee"
     ],
     [
      "p",
-     "We’ll follow up with a confirmation and onboarding instructions."
+     "Want to secure the room first? You may pay the deposit right away. This is optional. Rooms go first come, first served, and the service fee is not refundable."
     ]
    ]
   ],
@@ -93,7 +97,7 @@ const SITE={
    [
     [
      "p",
-     "Yes. After reserving your room, you’ll be asked to upload:"
+     "Yes. Before you sign the lease, we ask for:"
     ],
     [
      "li",
@@ -149,7 +153,7 @@ const SITE={
    [
     [
      "p",
-     "Absolutely! You can request an extension at any time. We recommend giving at least 30 days’ notice so we can accommodate your request based on availability."
+     "Yes. Please tell us at least two months before your end date. An extension is for at least 3 months and depends on availability."
     ]
    ]
   ],
@@ -163,11 +167,11 @@ const SITE={
    ]
   ],
   [
-   "Do I have my own bathroom?",
+   "Do I have my own washroom?",
    [
     [
      "p",
-     "Unless otherwise noted in the listing, bathrooms are shared with 1–2 other roommates. Master bedrooms have a private toilet; the shower is shared."
+     "Unless otherwise noted in the listing, washrooms are shared with 1–2 other roommates. Master bedrooms have a private toilet; the shower is shared."
     ]
    ]
   ],
