@@ -15,7 +15,7 @@ for (const a of list) {
 }
 // our own picture (images/...) or one from a photo site
 const abs = u => u.startsWith('images/') ? URL + u : u;
-const credit = i => i.ai ? 'Some editorial images are AI generated. Room layouts, furnishings, finishes and views may vary.' : i.own ? 'Photo: one of our furnished rooms' : `Photo: <a href="${H(i.page)}" rel="noopener">${H(i.by)}</a>, ${H(i.site || 'Wikimedia Commons')}, <a href="${H(i.license_url)}" rel="noopener">${H(i.license)}</a>`;
+const credit = i => i.ai ? '' : i.own ? 'Photo: one of our furnished rooms' : `Photo: <a href="${H(i.page)}" rel="noopener">${H(i.by)}</a>, ${H(i.site || 'Wikimedia Commons')}, <a href="${H(i.license_url)}" rel="noopener">${H(i.license)}</a>`;
 const small = u => u.replace('/1280px-', '/960px-');
 const card = (a, up = '') => `<a class="card" href="${up}${a.slug}"><img src="${H(small(abs(a.img.url)))}" alt="" loading="lazy" width="600" height="338"><div><h3>${H(a.title)}</h3><p>${H(a.desc.length > 120 ? a.desc.slice(0, 119).trimEnd() + '…' : a.desc)}</p></div></a>`;
 let made = 0; const fresh = [];
