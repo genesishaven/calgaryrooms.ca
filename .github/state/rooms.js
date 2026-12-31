@@ -14,7 +14,7 @@ const ROOMS=[
 ["S","Downtown",180,"2027-04-30","smart-haven-calgary-5","",[],0],
 ["G","Downtown",210,"2027-04-30","grande-haven-calgary-15","",[],0],
 ["M","Downtown",240,"2027-07-31","master-bedroom-with-a-private-washroom-calgary-1","",[],0],
-["Cb","Downtown",180,"2027-07-01","compact-haven-calgary-6","",[],0],
+["C","Downtown",175,"2027-07-01","compact-haven-calgary-6","",[],0],
 ["Sb","Downtown",185,"2027-06-30","smart-haven-calgary-4","",[],0],
 ["G","Downtown",210,"2027-06-30","grande-haven-calgary-14","",[],0],
 ["G","Downtown",210,"2027-04-30","grande-haven-calgary","",[],0],
