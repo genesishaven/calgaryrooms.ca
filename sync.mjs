@@ -283,22 +283,32 @@ function texts() {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function plain() {
   const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date());
-  return list.map(([k, area, price, date]) => ({k, area, price, date})).map(g => ({...g,
+  return list.map(([k, area, price, date, , , photos]) => ({k, area, price, date, photo: (photos || [])[0] || ''})).map(g => ({...g,
     name: ({C: 'Compact Haven', S: 'Smart Haven', G: 'Grande Haven', M: 'Master Bedroom With A Private Washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' With Balcony' : ''),
     line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a full-size bed'})[g.k[0]],
     when: !g.date ? 'Ask us for the date' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
 }
 const free = r => r.when + '.';
+// The same cards as the page's own script draws (same sizes and words), so nothing jumps when the script takes over. up = way to the top folder.
+const WORDS = () => { const d = new Function(readFileSync('lang.js', 'utf8') + ';return DICT')(), n = ['fr', 'es', 'zh', 'ar', 'ru', 'uk']; return l => s => l === 'en' ? s : d[s]?.[n.indexOf(l)] || s; };
+const LINE = {C: 'Private: twin bed, desk, smart TV', S: 'Private: double bed, desk, TV', G: 'Private: double bed, desk, TV', M: 'Private toilet, desk, wardrobe, TV', T: 'Double bed, TV, desk'};
+function lists(page, l, t, up) {
+  // The size of the photos is worked out as soon as the cards are there (the page's own fit()), not only when every script has arrived.
+  const fit = (page.match(/\nconst fit=\(\)=>\{[\s\S]*?put\(s\?110:150,0\)\};/) || [''])[0], early = fit && `<script>{const $=i=>document.getElementById(i);${fit}\nfit()}</script>`;
+  const today = day(new Date()), nice = d => new Date(d + 'T12:00').toLocaleDateString({en: 'en-CA', fr: 'fr-CA', es: 'es', zh: 'zh-CN', ar: 'ar-u-nu-latn', ru: 'ru', uk: 'uk'}[l], {year: 'numeric', month: 'long', day: 'numeric'});
+  const cards = plain().map((r, i) => `<article class="card"><span class="ph"><img src="${esc(/^https?:/.test(r.photo) || !r.photo ? r.photo || up + 'gallery/g-d5.webp' : up + r.photo)}" alt="${esc(r.name)}" width="720" height="480"${i > 3 ? ' loading="lazy"' : ''}></span>${r.date ? `<div class="av"><span>${esc(r.date <= today ? t('Available now') : t('Available by') + ' ' + nice(r.date))}</span></div>` : ''}<div class="cb"><h3>${esc(r.name)}</h3><p class="pr"><small>${esc(t('from {p}')).replace('{p}', `</small><bdi dir="ltr">$${r.price}</bdi><small>`)} ${esc(t('a week'))}</small></p><p class="il bd">${esc(t(LINE[r.k[0]]))}</p><p class="il">${esc(t(r.area))}, Calgary</p><p class="il pn">${esc(t(/[CS]/.test(r.k) ? 'For one person, smart bookshelf division' : 'For one person'))}</p><div class="ac"><a class="b p" href="#tour">${esc(t('Book a tour'))}</a></div></div></article>`).join('');
+  const quest = readSite().faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(t(q))}</summary><div>${a.map(([k, x]) => k === 'li' ? `<ul><li>${esc(t(x))}</li></ul>` : `<p>${esc(t(x))}</p>`).join('').replace(/<\/ul><ul>/g, '')}</div></details>`).join('');
+  for (const [id, html] of [['gr', cards + early], ['fl', quest]]) { const re = new RegExp(`(id="${id}">)(?:<!--s-->[\\s\\S]*?<!--/s-->)?`); if (!re.test(page)) throw new Error('No place for ' + id); page = page.replace(re, (_, a) => `${a}<!--s-->${html}<!--/s-->`); }
+  return page;
+}
 function forRobots(page) {
   const URL = 'https://calgaryrooms.ca/', list = plain(), {faq, phone, email} = readSite(), ans = l => l.map(x => x[1]).join(' ');
-  const cards = list.map(r => `<article class="card"><div class="cb"><h3>${esc(r.name)}</h3><p class="pr">from $${r.price} <small>a week</small></p><p>${esc(r.line)}. ${esc(r.area)}, Calgary. For one person. ${free(r)}</p></div></article>`).join('');
-  const quest = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a.map(([k, x]) => k === 'li' ? `<ul><li>${esc(x)}</li></ul>` : `<p>${esc(x)}</p>`).join('').replace(/<\/ul><ul>/g, '')}</div></details>`).join('');
   const ld = [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Calgary Rooms', url: URL, inLanguage: ['en', ...Object.keys(PAGES)]},
     {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Rooms in Calgary', itemListElement: list.map((r, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'Offer', name: `${r.name}, ${r.area}, Calgary`, url: URL + '#rooms', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', ...(r.date ? {availabilityStarts: r.date} : {}), priceSpecification: {'@type': 'UnitPriceSpecification', price: r.price, priceCurrency: 'CAD', unitCode: 'WEE'}, itemOffered: {'@type': 'Room', name: r.name, address: {'@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA'}}}}))},
     {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans(a)}}))}];
-  const put = (id, html) => { const re = new RegExp(`(id="${id}">)(?:<!--s-->[\\s\\S]*?<!--/s-->)?`); if (!re.test(page)) throw new Error('No place for ' + id); page = page.replace(re, (_, a) => `${a}<!--s-->${html}<!--/s-->`); };
-  put('gr', cards); put('fl', quest);
-  page = page.replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '').replace('</head>', () => `<script type="application/ld+json" id="ld">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
+  page = lists(page, 'en', WORDS()('en'), '');
+  // The id must not be "ld": that is the date field of the tour form, and the form then read its date from here.
+  page = page.replace('</head>', () => `<script type="application/ld+json" id="ldj">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
   // A short guide for AI assistants, see llmstxt.org
   const pages = dir => (existsSync(dir) ? readdirSync(dir) : []).filter(f => f.endsWith('.html') && f !== 'index.html').map(f => { const h = readFileSync(dir + '/' + f, 'utf8'), g = re => decode((h.match(re) || [])[1] || ''); return /name="robots" content="[^"]*noindex/.test(h) ? '' : `- [${g(/<title>([^<]*)/).replace(/ \| Calgary Rooms$/, '')}](${URL}${dir}/${f.slice(0, -5)}): ${g(/name="description" content="([^"]*)/)}`; }).filter(Boolean).join('\n');
   writeFileSync('llms.txt', `# Calgary Rooms\n\n> ${decode(page.match(/name="description" content="([^"]*)/)[1])}\n\nCalgary Rooms belongs to Genesis Haven Inc. (https://www.genesishaven.com/). Every room is private and for one person. Prices are in Canadian dollars, per week. This file is renewed from the live room list.\n\n- Website: ${URL}\n- WhatsApp (messages only, not a phone line): ${phone}\n- Email: ${email}\n\n## Rooms and prices\n\n${list.map(r => `- ${r.name}, ${r.area}, Calgary: ${r.line.toLowerCase()}, from $${r.price} a week. ${free(r)}`).join('\n')}\n\n## Questions and answers\n\n${faq.map(([q, a]) => `### ${q}\n\n${a.map(([k, x]) => (k === 'li' ? '- ' : '') + x).join('\n')}`).join('\n\n')}\n\n## Areas\n\n${pages('areas')}\n\n## Near your school\n\n${pages('near')}\n\n## Guides\n\n${pages('guides')}\n\n## Blog\n\n${pages('blog')}\n`);
@@ -308,9 +318,12 @@ function languagePages() {
   texts();
   const URL = 'https://calgaryrooms.ca/';
   const alt = ['en', ...Object.keys(PAGES)].map(l => `<link rel="alternate" hreflang="${l}" href="${URL}${l === 'en' ? '' : l + '/'}">`).join('') + `<link rel="alternate" hreflang="x-default" href="${URL}">`;
-  let page = readFileSync('index.html', 'utf8').replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
+  let page = readFileSync('index.html', 'utf8').replace(/<script type="application\/ld\+json" id="ldj?">[\s\S]*?<\/script>\n?/, '').replace(/© \d{4}/, '© ' + day(new Date()).slice(0, 4)).replace(/<link rel="alternate" hreflang[^>]*>/g, '').replace(/(<link rel="canonical"[^>]*>)/, '$1' + alt);
   // A number that changes with the file, so visitors never mix an old file with a new page.
   page = page.replace(/src="([\w-]+\.js)(?:\?v=\d+)?"/g, (_, f) => `src="${f}?v=${parseInt(createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8), 16)}"`);
+  // All styles stand in the head, in the same order. In the middle of the page they made the first view jump on a slow connection.
+  const at = page.indexOf('</head>'), styles = []; const body = page.slice(at).replace(/<style[^>]*>([\s\S]*?)<\/style>\n?/g, (_, c) => { styles.push(c.trim()); return ''; });
+  if (styles.length) page = page.slice(0, at) + `<style>\n${styles.join('\n')}\n</style>\n` + body;
   writeFileSync('index.html', forRobots(page));
   page = page.replace(/<!--s-->[\s\S]*?<!--\/s-->/g, '').replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '');
   for (const [l, [title, text]] of Object.entries(PAGES)) {
@@ -321,8 +334,13 @@ function languagePages() {
       .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
       .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + text)
       .replace(/(<link rel="canonical" href=")[^"]*/, `$1${URL}${l}/`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${URL}${l}/`)
-      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"').replace(/(")(photos|gallery)\//g, '$1../$2/'));
+      .replace(/(src|href)="([\w-]+\.(?:js|svg|png)(?:\?v=\d+)?)"/g, '$1="../$2"').replace(/(["'])(photos|gallery|images)\//g, '$1../$2/'));
   }
+  // Rooms and questions in the language of the page, also for search engines that run no scripts.
+  const words = WORDS();
+  for (const l of Object.keys(PAGES)) { const t = words(l), {faq} = readSite();
+    const ld = {'@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: l, mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: t(q), acceptedAnswer: {'@type': 'Answer', text: a.map(x => t(x[1])).join(' ')}}))};
+    writeFileSync(l + '/index.html', lists(readFileSync(l + '/index.html', 'utf8'), l, t, '../').replace('</head>', () => `<script type="application/ld+json" id="ldj">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`)); }
   writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ['', ...Object.keys(PAGES).map(l => l + '/')].map(p => `<url><loc>${URL}${p}</loc></url>`).join('') + '</urlset>\n');
 }
 

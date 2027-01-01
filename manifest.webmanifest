@@ -1,0 +1,35 @@
+{
+ "name": "Calgary Rooms",
+ "short_name": "Calgary Rooms",
+ "description": "Furnished private rooms in prime Calgary locations.",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "browser",
+ "lang": "en",
+ "background_color": "#cfe0ee",
+ "theme_color": "#cfe0ee",
+ "icons": [
+  {
+   "src": "/icon.svg?v=2",
+   "type": "image/svg+xml",
+   "sizes": "any"
+  },
+  {
+   "src": "/icon-192.png",
+   "type": "image/png",
+   "sizes": "192x192"
+  },
+  {
+   "src": "/icon-512.png",
+   "type": "image/png",
+   "sizes": "512x512"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "type": "image/png",
+   "sizes": "512x512",
+   "purpose": "maskable"
+  }
+ ]
+}
