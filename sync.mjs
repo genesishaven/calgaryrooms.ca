@@ -291,7 +291,7 @@ function texts() {
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function plain() {
   const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date());
-  return list.map(([k, area, price, date]) => ({k, area, price, date})).map(g => ({...g,
+  return list.map(([k, area, price, date, slug]) => ({k, area, price, date, slug})).map(g => ({...g,
     name: ({C: 'Compact Haven', S: 'Smart Haven', G: 'Grande Haven', M: 'Master Bedroom With A Private Washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' With Balcony' : ''),
     line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a double bed'})[g.k[0]],
     when: !g.date ? 'Ask us for the date' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
@@ -302,7 +302,7 @@ function forRobots(page) {
   const cards = list.map(r => `<article class="card"><div class="cb"><h3>${esc(r.name)}</h3><p class="pr">from $${r.price} <small>a week</small></p><p>${esc(r.line)}. ${esc(r.area)}, Calgary. For one person. ${free(r)}</p></div></article>`).join('');
   const quest = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${a.map(([k, x]) => k === 'li' ? `<ul><li>${esc(x)}</li></ul>` : `<p>${esc(x)}</p>`).join('').replace(/<\/ul><ul>/g, '')}</div></details>`).join('');
   const ld = [{'@context': 'https://schema.org', '@type': 'WebSite', name: 'Calgary Rooms', url: URL, inLanguage: ['en', ...Object.keys(PAGES)]},
-    {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Rooms in Calgary', itemListElement: list.map((r, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'Offer', name: `${r.name}, ${r.area}, Calgary`, url: URL + '#rooms', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', ...(r.date ? {availabilityStarts: r.date} : {}), priceSpecification: {'@type': 'UnitPriceSpecification', price: r.price, priceCurrency: 'CAD', unitCode: 'WEE'}, itemOffered: {'@type': 'Room', name: r.name, address: {'@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA'}}}}))},
+    {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Rooms in Calgary', itemListElement: list.map((r, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'Offer', name: `${r.name}, ${r.area}, Calgary`, url: URL + '#' + r.slug, businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', ...(r.date ? {availabilityStarts: r.date} : {}), priceSpecification: {'@type': 'UnitPriceSpecification', price: r.price, priceCurrency: 'CAD', unitCode: 'WEE'}, itemOffered: {'@type': 'Room', name: r.name, address: {'@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA'}}}}))},
     {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans(a)}}))}];
   const put = (id, html) => { const re = new RegExp(`(id="${id}">)(?:<!--s-->[\\s\\S]*?<!--/s-->)?`); if (!re.test(page)) throw new Error('No place for ' + id); page = page.replace(re, (_, a) => `${a}<!--s-->${html}<!--/s-->`); };
   put('gr', cards); put('fl', quest);

@@ -1,6 +1,9 @@
 // English text: [French, Spanish, Chinese, Arabic, Russian, Ukrainian]
 // Questions come from genesishaven.com. A changed sentence shows in English until it gets a line here.
 const DICT={
+"Message us on WhatsApp":["Écrivez-nous sur WhatsApp","Escríbenos por WhatsApp","WhatsApp 联系我们","راسلنا على واتساب","Написать в WhatsApp","Написати у WhatsApp"],
+"Not sure which room fits you?":["Vous hésitez entre deux chambres ?","¿No sabes qué habitación elegir?","不确定哪间适合您？","لست متأكدًا أي غرفة تناسبك؟","Не знаете, какую комнату выбрать?","Не знаєте, яку кімнату обрати?"],
+"Tell us your dates and budget. We will help you choose.":["Donnez-nous vos dates et votre budget. Nous vous aiderons à choisir.","Dinos tus fechas y tu presupuesto. Te ayudamos a elegir.","告诉我们您的日期和预算，我们帮您选择。","أخبرنا بالتواريخ والميزانية وسنساعدك في الاختيار.","Напишите даты и бюджет, и мы поможем выбрать.","Напишіть дати й бюджет, і ми допоможемо обрати."],
 "Choose your room":["Choisissez votre chambre", "Elige tu habitación", "选择您的房间", "اختر غرفتك", "Выберите комнату", "Оберіть кімнату"],
 "Furnished private rooms in prime Calgary locations.":["Chambres privées et meublées dans des emplacements de choix à Calgary.", "Habitaciones privadas y amuebladas en ubicaciones privilegiadas de Calgary.", "卡尔加里黄金地段的带家具私人房间。", "غرف خاصة مفروشة في مواقع مميزة في كالغاري.", "Меблированные отдельные комнаты в отличных местах Калгари.", "Мебльовані окремі кімнати у чудових місцях Калгарі."],
 "Rooms":["Chambres", "Habitaciones", "房间", "الغرف", "Комнаты", "Кімнати"],
