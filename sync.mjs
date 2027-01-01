@@ -315,6 +315,8 @@ function forRobots(page) {
     {'@context': 'https://schema.org', '@type': 'ItemList', name: 'Rooms in Calgary', itemListElement: list.map((r, i) => ({'@type': 'ListItem', position: i + 1, item: {'@type': 'Offer', name: `${r.name}, ${r.area}, Calgary`, url: URL + '#rooms', businessFunction: 'http://purl.org/goodrelations/v1#LeaseOut', ...(r.date ? {availabilityStarts: r.date} : {}), priceSpecification: {'@type': 'UnitPriceSpecification', price: r.price, priceCurrency: 'CAD', unitCode: 'WEE'}, itemOffered: {'@type': 'Room', name: r.name, address: {'@type': 'PostalAddress', addressLocality: 'Calgary', addressRegion: 'AB', addressCountry: 'CA'}}}}))},
     {'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({'@type': 'Question', name: q, acceptedAnswer: {'@type': 'Answer', text: ans(a)}}))}];
   page = lists(page, 'en', WORDS()('en'), '');
+  // Phone and email stand in the page itself too, so the links work before the scripts arrive and for readers without them.
+  for (const [ids, text, href] of [['cp|a1|f1', phone, 'https://wa.me/' + phone.replace(/\D/g, '')], ['ce|a2|f2', email, 'mailto:' + email]]) page = page.replace(new RegExp(`<a id="(${ids})"([^>]*)>[^<]*</a>`, 'g'), (_, id, rest) => `<a id="${id}"${rest.replace(/ href="[^"]*"/, '')} href="${href}">${id === 'f1' ? 'WhatsApp ' : ''}${esc(text)}</a>`);
   // The id must not be "ld": that is the date field of the tour form, and the form then read its date from here.
   page = page.replace('</head>', () => `<script type="application/ld+json" id="ldj">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n</head>`);
   // A short guide for AI assistants, see llmstxt.org
@@ -332,8 +334,8 @@ function languagePages() {
   // All styles stand in the head, in the same order. In the middle of the page they made the first view jump on a slow connection.
   const at = page.indexOf('</head>'), styles = []; const body = page.slice(at).replace(/<style[^>]*>([\s\S]*?)<\/style>\n?/g, (_, c) => { styles.push(c.trim()); return ''; });
   if (styles.length) page = page.slice(0, at) + `<style>\n${styles.join('\n')}\n</style>\n` + body;
-  writeFileSync('index.html', forRobots(page));
-  page = page.replace(/<!--s-->[\s\S]*?<!--\/s-->/g, '').replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '');
+  page = forRobots(page); writeFileSync('index.html', page);
+  page = page.replace(/<!--s-->[\s\S]*?<!--\/s-->/g, '').replace(/<script type="application\/ld\+json" id="ldj">[\s\S]*?<\/script>\n?/, '');
   // The words of each language stand in the page itself too, so nobody and no search engine sees English first. data-e keeps the English sentence for the script.
   const dict = new Function(readFileSync('lang.js', 'utf8') + ';return DICT')(), langs = ['fr', 'es', 'zh', 'ar', 'ru', 'uk'];
   const inTongue = l => page.replace(/( data-t(?:="\w+")?)([^>]*)>([^<]+)</g, (all, t, rest, en) => { const w = dict[decode(en)]?.[langs.indexOf(l)]; return w ? `${t} data-e="${esc(decode(en))}"${rest}>${esc(w)}<` : all; });
