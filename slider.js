@@ -2,6 +2,7 @@
    Room view: soft crossfade with a slow camera drift, story-style progress, arrows, swipe, keys, synced thumbnails.
    Room cards: photos drift through the room's pictures on hover (or when the card is in view on phones). */
 (function () {
+  var tr = function (s) { return window.VD && VD.t ? VD.t(s) : s; };
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var css = [
     'dialog .sl{position:relative;display:block;overflow:hidden;height:min(440px,50dvh);background:#0f1938;scroll-snap-type:none;isolation:isolate;touch-action:pan-y;cursor:grab}',
@@ -66,11 +67,11 @@
       bar.className = 'crbar';
       bar.innerHTML = ims.map(function () { return '<i><b></b></i>'; }).join('');
       ct = document.createElement('div');
-      ct.className = 'crct';
+      ct.className = 'crct'; ct.dir = 'ltr';
       var pv = document.createElement('button'), nx = document.createElement('button');
       pv.type = nx.type = 'button';
-      pv.className = 'crnav crprev'; pv.setAttribute('aria-label', 'Previous photo'); pv.innerHTML = chev(0);
-      nx.className = 'crnav crnext'; nx.setAttribute('aria-label', 'Next photo'); nx.innerHTML = chev(1);
+      pv.className = 'crnav crprev'; pv.setAttribute('aria-label', tr('Previous photo')); pv.innerHTML = chev(0);
+      nx.className = 'crnav crnext'; nx.setAttribute('aria-label', tr('Next photo')); nx.innerHTML = chev(1);
       pv.onclick = function (e) { e.stopPropagation(); show(i - 1); };
       nx.onclick = function (e) { e.stopPropagation(); show(i + 1); };
       sl.append(bar, ct, pv, nx);

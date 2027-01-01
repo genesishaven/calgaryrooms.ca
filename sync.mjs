@@ -6,7 +6,7 @@ import {existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileS
 
 const BASE = 'https://www.genesishaven.com';
 
-// Never shown on the public sites (owner, Dec 27, 2026): rooms without a window to the outside, and two rooms downstairs in Haysboro. The four rooms on the main floor there are offered (owner, Dec 28, 2026).
+// Never shown on the public sites (owner, Dec 27, 2026): rooms that our staff offer in person only.
 export const HIDDEN = ["smart-loyal-calgary", "smart-haven-calgary-3", "compact-haven-downtown-calgary", "grande-haven-compact-haven-calgary", "compact-haven-calgary-8", "compact-haven-calgary-9"];
 
 export function parse(html) {
@@ -71,9 +71,17 @@ const own = s => s.replace(/semi-private space separated by a bookshelf or parti
 const OURS = [
   [/^How do I reserve a room/i, 'How do I reserve a room?', [['p', 'Four simple steps:'], ['li', 'Pick a room and tell us your dates'], ['li', 'Take a tour if you like, in person or by video'], ['li', 'Send your documents and sign the lease'], ['li', 'Pay the deposit and the one-time service fee'], ['p', 'Want to secure the room first? You may pay the deposit right away. This is optional. Rooms go first come, first served, and the service fee is not refundable.']]],
   [/^Do you require verification/i, 'Do you require verification?', [['p', 'Yes. Before you sign the lease, we ask for:'], ['li', 'Government-issued photo ID'], ['li', 'Proof of enrollment or employment'], ['li', 'Canadian address (if available)'], ['li', 'Co-signer information (if applicable)'], ['p', 'This helps ensure a safe and trustworthy co-living environment.']]],
+  [/^What.s included in the rent/i, 'What’s included in the rent?', [['p', 'Your rent at Genesis Haven covers:'], ['li', 'Fully furnished private bedroom'], ['li', 'High-speed Wi-Fi'], ['li', 'Utilities (heat, water, electricity, internet)'], ['li', 'Smart TV, desk, chair, wardrobe'], ['li', 'Weekly common area cleaning (select locations)'], ['p', 'There are no hidden fees: utilities, Wi-Fi and furniture are part of the rent. You pay the refundable deposit and the one-time service fee once.']]],
+  [/^What is the payment cycle/i, 'What is the payment cycle?', [['p', 'Prices are per week. You pay every 4 weeks or monthly, as agreed in your booking, and you see every payment date before you sign. Rent is not pro-rated, so please choose a start date that matches your move-in.']]],
+  [/^Can I (tour|see the room)/i, 'Can I see the room before booking?', [['p', 'Yes. Visit in person, or join a video tour if you are not in Calgary yet. Send us a request on this page and we agree on a time.']]],
+  [/^What.s in my room/i, 'What’s in my room?', [['p', 'All rooms include:'], ['li', 'Bed with mattress'], ['li', 'Study desk and chair'], ['li', 'Closet or wardrobe'], ['li', 'Smart TV'], ['li', 'Linens'], ['li', 'Study lamp'], ['li', 'Side table lamp'], ['li', 'Rug/carpet'], ['li', 'Side table'], ['p', 'Towels are not included, so please bring your own.']]],
+  [/^Are units mixed/i, 'Are units mixed-gender?', [['p', 'We have female-only and mixed apartments, depending on availability. Please tell us what you prefer when you book, and we do our best to match it.']]],
+  [/^How many roommates/i, 'How many roommates will I have?', [['p', 'Most apartments house 2 to 4 residents. The exact number depends on the apartment.']]],
   [/^Can I extend my stay/i, 'Can I extend my stay?', [['p', 'Yes. Please tell us at least two months before your end date. An extension is for at least 3 months and depends on availability.']]],
   [/^Do I have my own (bath|wash)room/i, 'Do I have my own washroom?', [['p', 'Unless otherwise noted in the listing, washrooms are shared with 1–2 other roommates. Master bedrooms have a private toilet; the shower is shared.']]],
 ];
+const ours = faq => faq.map(([q, l]) => { const x = OURS.find(([re]) => re.test(q)); return x ? [x[1], x[2]] : [q, l]; });
+const writeSite = next => writeFileSync('site.js', '// Written by sync.mjs from genesishaven.com (questions and contact pages). Change them there, not here.\nconst SITE=' + JSON.stringify(next, null, 1) + ';\n');
 async function site() {
   const old = readSite(), problems = [];
   const next = {phone: old.phone, email: old.email, faq: old.faq};
@@ -88,9 +96,9 @@ async function site() {
     // On this site every room is described as private, with a smart bookshelf division where there is one.
     next.faq = faq.map(([q, l]) => [own(q), l.map(([k, s]) => [k, own(s)])]);
   } catch (e) { problems.push(e.message); }
-  next.faq = next.faq.map(([q, l]) => { const x = OURS.find(([re]) => re.test(q)); return x ? [x[1], x[2]] : [q, l]; });
+  next.faq = ours(next.faq);
   console.log(`${next.faq.length} questions, ${next.phone}, ${next.email}`);
-  writeFileSync('site.js', '// Written by sync.mjs from genesishaven.com (questions and contact pages). Change them there, not here.\nconst SITE=' + JSON.stringify(next, null, 1) + ';\n');
+  writeSite(next);
   return problems;
 }
 
@@ -203,7 +211,7 @@ async function calendar(list, was) {
 }
 
 // Visitors choose a room TYPE, our team arranges the room (owner, Dec 28, 2026). Nothing on the site says how many rooms there are.
-// Smallest to largest: name, line of the page, and photos that were looked through one by one: a bed and a window with daylight, each photo with one type only (owner, Dec 30, 2026: nothing that looks like a room without a window; the Grande with balcony is Prestige 604, the room with the wing pictures; the one with the moon poster there is a Smart with balcony).
+// Smallest to largest: name, line of the page, and photos that were looked through one by one: a bed and a window with daylight, each photo with one type only (owner, Dec 30, 2026: nothing that looks like a room without a window; the room with the moon poster is a Smart with balcony).
 const TYPES = {
   'compact-haven': ['C', ['c-d4', 'c-d5', 'c-d3', 'c-d2']], 'compact-haven-with-balcony': ['Cb', ['cb-d1']],
   'smart-haven': ['S', ['s-d3', 's-d2']], 'smart-haven-with-balcony': ['Sb', ['sb-d5', 'sb-d2', 'sb-d1', 'sb-d3', 'sb-d4', 'sb-d6']],
@@ -285,7 +293,7 @@ export function plain() {
   const list = new Function(readFileSync('rooms.js', 'utf8') + ';return ROOMS')(), today = day(new Date());
   return list.map(([k, area, price, date]) => ({k, area, price, date})).map(g => ({...g,
     name: ({C: 'Compact Haven', S: 'Smart Haven', G: 'Grande Haven', M: 'Master Bedroom With A Private Washroom', T: 'Studio'})[g.k[0]] + (g.k.includes('b') ? ' With Balcony' : ''),
-    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a full-size bed'})[g.k[0]],
+    line: ({C: 'Private room with a twin bed', S: 'Private room with a double bed', G: 'Private room with a double bed', M: 'Private room with your own toilet, shared shower', T: 'Studio with a double bed'})[g.k[0]],
     when: !g.date ? 'Ask us for the date' : g.date <= today ? 'Available now' : 'Available by ' + g.date}));
 }
 const free = r => r.when + '.';
@@ -313,9 +321,12 @@ function languagePages() {
   page = page.replace(/src="([\w-]+\.js)(?:\?v=\d+)?"/g, (_, f) => `src="${f}?v=${parseInt(createHash('sha1').update(readFileSync(f)).digest('hex').slice(0, 8), 16)}"`);
   writeFileSync('index.html', forRobots(page));
   page = page.replace(/<!--s-->[\s\S]*?<!--\/s-->/g, '').replace(/<script type="application\/ld\+json" id="ld">[\s\S]*?<\/script>\n?/, '');
+  // The words of each language stand in the page itself too, so nobody and no search engine sees English first. data-e keeps the English sentence for the script.
+  const dict = new Function(readFileSync('lang.js', 'utf8') + ';return DICT')(), langs = ['fr', 'es', 'zh', 'ar', 'ru', 'uk'];
+  const inTongue = l => page.replace(/( data-t(?:="\w+")?)([^>]*)>([^<]+)</g, (all, t, rest, en) => { const w = dict[decode(en)]?.[langs.indexOf(l)]; return w ? `${t} data-e="${esc(decode(en))}"${rest}>${esc(w)}<` : all; });
   for (const [l, [title, text]] of Object.entries(PAGES)) {
     mkdirSync(l, {recursive: true});
-    writeFileSync(l + '/index.html', page
+    writeFileSync(l + '/index.html', inTongue(l)
       .replace('<html lang="en">', `<html lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>`)
       .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
@@ -337,6 +348,8 @@ async function announce(files) {
 if (process.argv[2] === 'announce') await announce(process.argv.slice(3)).catch(e => console.log('Not announced: ' + e.message));
 if (process.argv[2] === 'types') await writeRooms(new Function(readFileSync('.github/state/rooms.js', 'utf8') + ';return ROOMS')());
 if (process.argv[2] === 'pages') languagePages();
+// Our own answers (OURS) put into site.js without asking genesishaven.com, then the pages
+if (process.argv[2] === 'words') { const s = readSite(); writeSite({...s, faq: ours(s.faq)}); languagePages(); }
 if (process.argv[2] === 'run') {
   const problems = await site();
   try { problems.push(...await rooms()); } catch (e) { problems.push(e.message); }
