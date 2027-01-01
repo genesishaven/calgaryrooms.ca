@@ -74,3 +74,14 @@ a.href='https://wa.me/15872000601';a.target='_blank';a.rel='noopener';
 var li=a.closest('li'),s=li&&li.querySelector('small'),i=li&&li.querySelector('i.fa-phone');if(s&&/^\s*phone\s*$/i.test(s.textContent))s.textContent='WhatsApp';
 if(i){i.className='fa fa-whatsapp';i.style.color='#12904b'}})}
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()})();
+
+/* Visitors of the live genesishaven.com, counted in the same panel as calgaryrooms.ca (owner, Jan 1, 2027: "for both sites"): which page, from which site, and if WhatsApp was pressed.
+   No cookie and no IP address is kept. Nothing on pages for tenants or our team. Goes away with this file at the switch-over, the new site counts by itself. */
+(function(){
+if(!/(^|\.)genesishaven\.com$/.test(location.hostname)||navigator.webdriver||/^\/(admin|user|login|logout|register|password|booking|lease|gateway|email|verify|install|vendor)(\/|$)/.test(location.pathname)||window.ghSeen)return;window.ghSeen=1;
+var S,id;try{S=sessionStorage;id=S.crv||(S.crv=crypto.randomUUID())}catch(e){return}
+var q=new URLSearchParams(location.search),r='';try{r=q.get('utm_source')||(q.has('fbclid')?'facebook':new URL(document.referrer).hostname)}catch(e){}if(/(^|\.)genesishaven\.com$/.test(r))r='';
+function hit(k){fetch('https://calgaryrooms-admin.samuk-oguz.workers.dev/hit',{method:'POST',keepalive:true,mode:'no-cors',body:JSON.stringify({k:k,id:id,r:r,p:location.pathname.replace(/[^\w\-\/.]/g,''),l:document.documentElement.lang||'en'})}).catch(function(){})}
+var seen=S.crh;S.crh=1;hit(seen?'view':'visit');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href*="whatsapp.com/send"]');if(a)hit('whatsapp')},true);
+})();
