@@ -343,6 +343,7 @@ function languagePages() {
     mkdirSync(l, {recursive: true});
     writeFileSync(l + '/index.html', inTongue(l)
       .replace('<html lang="en">', `<html lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>`)
+      .replace(`<option value="${l}">`, `<option value="${l}" selected>`) // the right language in the list before the scripts arrive
       .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
       .replace(/(<meta name="description" content=")[^"]*/, '$1' + text)
       .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title).replace(/(<meta property="og:description" content=")[^"]*/, '$1' + text)
