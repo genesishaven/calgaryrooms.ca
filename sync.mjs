@@ -233,7 +233,7 @@ async function writeRooms(rows) {
   mkdirSync('.github/state', {recursive: true}); // not part of the website: only for this script and the admin panel
   writeFileSync('.github/state/rooms.js', out('// Every single room, copied from genesishaven.com. Read by sync.mjs and by the admin panel.\n', rows));
   // The "Find my room" tab on today's genesishaven.com keeps its own price list until that site is renewed.
-  const tab = new Map(); for (const [k, a0, p, d] of rows) { const a = a0 === 'Beltline' ? 'Downtown' : a0, x = [k, a, p].join('|'), o = tab.get(x); if (!o || (d && (!o[3] || d < o[3]))) tab.set(x, [k, a, p, d]); }
+  const tab = new Map(); for (const [k, a0, p, d] of rows) { if (k.includes('u')) continue; /* opens with a private link only, so its price is never shown */ const a = a0 === 'Beltline' ? 'Downtown' : a0, x = [k, a, p].join('|'), o = tab.get(x); if (!o || (d && (!o[3] || d < o[3]))) tab.set(x, [k, a, p, d]); }
   writeFileSync('tab.js', out('// Prices for the "Find my room" tab on genesishaven.com.\n', [...tab.values()]));
 }
 
