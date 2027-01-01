@@ -69,8 +69,8 @@
       ct.className = 'crct';
       var pv = document.createElement('button'), nx = document.createElement('button');
       pv.type = nx.type = 'button';
-      pv.className = 'crnav crprev'; pv.setAttribute('aria-label', 'Previous photo'); pv.innerHTML = chev(0);
-      nx.className = 'crnav crnext'; nx.setAttribute('aria-label', 'Next photo'); nx.innerHTML = chev(1);
+      pv.className = 'crnav crprev'; pv.setAttribute('aria-label', VD.t('Previous photo')); pv.innerHTML = chev(0);
+      nx.className = 'crnav crnext'; nx.setAttribute('aria-label', VD.t('Next photo')); nx.innerHTML = chev(1);
       pv.onclick = function (e) { e.stopPropagation(); show(i - 1); };
       nx.onclick = function (e) { e.stopPropagation(); show(i + 1); };
       sl.append(bar, ct, pv, nx);
