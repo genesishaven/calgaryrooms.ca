@@ -50,7 +50,7 @@ const SITE={
     ],
     [
      "p",
-     "There are no hidden fees —everything is included."
+     "There are no hidden fees: utilities, Wi-Fi and furniture are part of the rent. You pay the refundable deposit and the one-time service fee once."
     ]
    ]
   ],
@@ -88,7 +88,7 @@ const SITE={
    [
     [
      "p",
-     "We operate on a 4-week billing cycle (not calendar-monthly). Your rent is due every 28 days. We do not offer pro-rated rent, so we recommend booking with a start date aligned to your move-in."
+     "Prices are per week. You pay every 4 weeks or monthly, as agreed in your booking, and you see every payment date before you sign. Rent is not pro-rated, so please choose a start date that matches your move-in."
     ]
    ]
   ],
@@ -122,11 +122,11 @@ const SITE={
    ]
   ],
   [
-   "Can I tour the space before booking?",
+   "Can I see the room before booking?",
    [
     [
      "p",
-     "Yes! We offer both virtual tours and in-person showings. Visit our website to schedule a time that works for you."
+     "Yes. Visit in person, or join a video tour if you are not in Calgary yet. Send us a request on this page and we agree on a time."
     ]
    ]
   ],
@@ -217,6 +217,10 @@ const SITE={
     [
      "li",
      "Side table"
+    ],
+    [
+     "p",
+     "Towels are not included, so please bring your own."
     ]
    ]
   ],
@@ -300,7 +304,7 @@ const SITE={
    [
     [
      "p",
-     "We offer all-female, all-male, and co-ed apartments depending on availability. Please share your preference during booking—we do our best to match."
+     "We have female-only and mixed apartments, depending on availability. Please tell us what you prefer when you book, and we do our best to match it."
     ]
    ]
   ],
@@ -309,7 +313,7 @@ const SITE={
    [
     [
      "p",
-     "Most apartments house 2 to 4 residents. The exact number depends on the layout and room type."
+     "Most apartments house 2 to 4 residents. The exact number depends on the apartment."
     ]
    ]
   ],
