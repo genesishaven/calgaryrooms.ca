@@ -213,7 +213,7 @@ async function calendar(list, was) {
 // Visitors choose a room TYPE, our team arranges the room (owner, Dec 28, 2026). Nothing on the site says how many rooms there are.
 // Smallest to largest: name, line of the page, and photos that were looked through one by one: a bed and a window with daylight, each photo with one type only (owner, Dec 30, 2026: nothing that looks like a room without a window; the room with the moon poster is a Smart with balcony).
 const TYPES = {
-  'compact-haven': ['C', ['c-d4', 'c-d5', 'c-d3', 'c-d2']], 'compact-haven-with-balcony': ['Cb', ['cb-d1']],
+  'compact-haven': ['C', ['c-d3', 'c-d2', 'c-d1']], 'compact-haven-with-balcony': ['Cb', ['cb-d1']],
   'smart-haven': ['S', ['s-d3', 's-d2']], 'smart-haven-with-balcony': ['Sb', ['sb-d5', 'sb-d2', 'sb-d1', 'sb-d3', 'sb-d4', 'sb-d6']],
   'grande-haven': ['G', ['g-d9', 'g-d5']], 'grande-haven-with-balcony': ['Gb', ['gb-d1', 'gb-d2']],
   'master-bedroom-private-washroom': ['M', ['m-d1', 'm-d3']], 'studio': ['T', []],

@@ -1,7 +1,7 @@
 // Written by sync.mjs. Room types, never single rooms.
 // [kind, area, lowest price per week, first free date, type, "", photos, featured]
 const ROOMS=[
-["C","Downtown",175,"2027-03-31","compact-haven","",["gallery/c-d4.webp","gallery/c-d5.webp","gallery/c-d3.webp","gallery/c-d2.webp"],0],
+["C","Downtown",175,"2027-03-31","compact-haven","",["gallery/c-d3.webp","gallery/c-d2.webp","gallery/c-d1.webp"],0],
 ["Cb","Downtown",180,"2027-05-31","compact-haven-with-balcony","",["gallery/cb-d1.webp"],0],
 ["S","Downtown",180,"2027-02-28","smart-haven","",["gallery/s-d3.webp","gallery/s-d2.webp"],0],
 ["Sb","Downtown",185,"2027-03-31","smart-haven-with-balcony","",["gallery/sb-d5.webp","gallery/sb-d2.webp","gallery/sb-d1.webp","gallery/sb-d3.webp","gallery/sb-d4.webp","gallery/sb-d6.webp"],0],
